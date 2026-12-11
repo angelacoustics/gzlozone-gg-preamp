@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phase 5.2 — first music listen</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">GZLOZONE GG Preamp</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="BUILD.html">Build guide</a>
+      <a href="marantz-7-vs-gg-reference.html">Star ground</a>
+    </nav>
+  </header>
+  <main class="doc">
+<p><a href="BUILD.html">← BUILD.md</a> · <a href="index.html">Project home</a></p>
+<h1>Phase 5.2 — first music listen</h1>
+<p><strong>Prerequisites (this build):</strong></p>
+<ul>
+<li>Idle hum <strong>pass</strong> on <a href="gg-idle-hum.html">gg-idle-hum.md</a> — <strong>2026-12-09:</strong> OUT <strong>2 mV AC / 1 mV DC</strong> both channels, inputs shorted, star on.</li>
+<li>Rails with tubes: <strong>+198 / −203 V</strong>, <strong>+12 ≈ 12.61 V</strong> (same session).</li>
+<li>Scope sanity <strong>optional:</strong> <a href="gg-scope-test.html">gg-scope-test.md</a> — clean <strong>~4.3 Vpp</strong> 1 kHz out, <strong>~3–4×</strong> gain; <strong>Phase C</strong> (<code>IN-L/R</code> screw per channel, CH2 off) still <strong>optional</strong>.</li>
+</ul>
+<p><strong>Do not</strong> add resistors or clip leads to the GG-PRE board.</p>
+<hr>
+<h2>Before power-on</h2>
+<p>Remove <strong>input shorting plugs</strong> (or short wires) so the source can feed the preamp.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Done</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Power amplifier master / volume at zero</strong> (or amp off)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td><strong>Speakers</strong> disconnected or amp off — you are listening at <strong>line out</strong> first</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td><strong>One</strong> line source only (CD player, streamer, phone+dongle, etc.)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td><strong>No</strong> PC USB audio + separate analog ground on first pass (avoids ground loops)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Every <strong>RCA body</strong> clear of chassis metal (no second ground bond)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td><strong><code>IN_GND</code> → ★</strong> star strap fitted</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Cables: source <strong>L/R</strong> → matching <strong>IN L / IN R</strong></td>
+<td>[ ]</td>
+</tr>
+</tbody></table>
+<p><strong>Power order:</strong> turn <strong>preamp on first</strong>, wait <strong>~1–2 min</strong> for heaters; then bring the <strong>power amp</strong> up only if you use it later in this session.</p>
+<p><strong>Volume:</strong> Alps pot starts about <strong>9 o’clock</strong>; raise slowly. If anything buzzes or thumps at turn-on, pot stays down until tubes settle.</p>
+<hr>
+<h2>Listen pass A — line out only (recommended first)</h2>
+<p>Use <strong>headphones on a separate line amp</strong>, <strong>active monitors</strong>, or scope/high-Z only — or run <strong>RCA OUT → power amp</strong> with amp volume <strong>very low</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>L channel</th>
+<th>R channel</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Idle hiss/hum (pot up slightly, <strong>pause</strong> on source)</td>
+<td></td>
+<td></td>
+<td>Expect quiet after idle meter pass; note if hum returns</td>
+</tr>
+<tr>
+<td>Music level at <strong>~9 o’clock</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Music level at <strong>~12 o’clock</strong></td>
+<td></td>
+<td></td>
+<td>Stop if distortion or harsh clipping</td>
+</tr>
+<tr>
+<td><strong>L/R swap</strong> at <strong>inputs</strong> — image follows cable</td>
+<td>[ ]</td>
+<td></td>
+<td>Confirms jack labels</td>
+</tr>
+<tr>
+<td>Pot smooth, no crackle sweeping volume</td>
+<td>[ ]</td>
+<td></td>
+<td>Mechanical + contact</td>
+</tr>
+</tbody></table>
+<p><strong>Subjective quiet (1 = loud hum, 5 = silent):</strong> L _____ R _____</p>
+<p><strong>Date:</strong> ___________</p>
+<hr>
+<h2>Optional — power amp + speakers</h2>
+<p>Only after line-out listen is acceptable.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Done</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Amp input sensitivity OK for <strong>~1–2 V RMS</strong> class line (do not start at full crank)</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Amp volume <strong>minimum</strong> before preamp pot rises</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>Same star / RCA clearance rules</td>
+<td>[ ]</td>
+</tr>
+</tbody></table>
+<p>Note hum/buzz vs bench (often interconnect or amp ground, not preamp alone).</p>
+<hr>
+<h2>If something is wrong</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Try first</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Loud hum returns, nothing else changed</td>
+<td>Re-check RCA bodies vs chassis; <a href="gg-idle-hum.html">gg-idle-hum.md</a> step 3</td>
+</tr>
+<tr>
+<td>One channel dead or very low</td>
+<td>Swap source cable; swap tubes <strong>V1 ↔ V2</strong> (power off, cooled)</td>
+</tr>
+<tr>
+<td>Distortion only at high pot</td>
+<td>Normal for hot source — lower pot or source level</td>
+</tr>
+<tr>
+<td>Buzz with PC USB source</td>
+<td>Different source or galvanic isolator; one ground path</td>
+</tr>
+<tr>
+<td><strong>+200</strong> sag / weak both channels</td>
+<td><a href="gg-psu-troubleshooting.html">gg-psu-troubleshooting.md</a> — not PRE resistor mods</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Optional follow-ups (not required for first listen)</h2>
+<ul>
+<li><input disabled="" type="checkbox"> <a href="gg-scope-test.html">gg-scope-test.md</a> <strong>Phase C</strong> — per-channel <code>IN-L/R</code> screw gain, <strong>JDS6600 CH2 off</strong></li>
+<li><input disabled="" type="checkbox"> Formal PSU <strong>~47 kΩ</strong> load test, PRE unplugged — <a href="gg-psu-troubleshooting.html">gg-psu-troubleshooting.md</a> Step 1</li>
+<li><input disabled="" type="checkbox"> Log results in <a href="BUILD.html#11-build-log-fill-in-as-you-go">BUILD.md §11</a> and <a href="BUILD.html#54-record-final-settings">BUILD.md §5.4</a></li>
+</ul>
+<hr>
+<p><a href="BUILD.html#52-line-source">← BUILD.md §5.2</a> · <a href="gg-scope-test.html">gg-scope-test.md</a> · <a href="gg-idle-hum.html">gg-idle-hum.md</a></p>
+
+  </main>
+  <footer class="foot">
+    <p>Published documentation: <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/">https://angelacoustics.github.io/gzlozone-gg-preamp/</a></p>
+    <p>GZLOZONE GG Preamp — Rozenblit grounded-grid line stage + PSU. ±200 V is lethal — work safely.</p>
+  </footer>
+</body>
+</html>

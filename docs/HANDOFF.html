@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build status snapshot — Zero Zone GG kit</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">GZLOZONE GG Preamp</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="BUILD.html">Build guide</a>
+      <a href="marantz-7-vs-gg-reference.html">Star ground</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>Build status snapshot — Zero Zone GG kit</h1>
+<p><strong>Mains (this reference build):</strong> Netherlands / EU <strong>230 V, 50 Hz</strong> — wire your trafo per <a href="BUILD.html">BUILD.md</a> if your mains differ.<br><strong>Last updated:</strong> 2026-12-11</p>
+<p>Measured notes below come from one <strong>GZLOZONE GG-PSU + GG-PRE</strong> bring-up documented in this repository. <strong>New builders:</strong> use the <strong><a href="https://angelacoustics.github.io/gzlozone-gg-preamp/BUILD.html">published guide</a></strong> or <a href="BUILD.html">BUILD.md</a> from Phase 0; this page lists what the reference unit already passed.</p>
+<p>Optional: paste the block at the bottom into an AI assistant chat with this repo open locally.</p>
+<hr>
+<h2>What this project is</h2>
+<p><strong>GZLOZONE GG-PSU + GG-PRE</strong> (3× <strong>12AU7</strong>), <strong>R20-TS4803A</strong> trafo, <strong>IEC + DPST</strong>, <strong>Alps</strong> pot, <strong>RCA</strong> I/O. Authoritative guide: <strong><a href="BUILD.html">BUILD.md</a></strong>. Not a Marantz Model 7 clone.</p>
+<hr>
+<h2>Build status (summary)</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–1 Trafo / inlet</td>
+<td>As-built in BUILD §1.0; <strong>1.6 A Träge</strong> interim fuse on blauw leg</td>
+</tr>
+<tr>
+<td>2 GG-PSU</td>
+<td><strong>Q1 replaced 2026-11-24</strong> (<strong>STP3NK90ZFP</strong> for <strong>2SK2700</strong>); no-load <strong>+198 / −203 V</strong>; PRE loaded <strong>+199 / −203 V</strong> — pair A <strong>holds</strong> with tubes. Formal <strong>~47 kΩ</strong> Step 1 load test (PRE unplugged) still <strong>optional</strong> for §2.8 sign-off. <strong><a href="gg-psu-troubleshooting.html">gg-psu-troubleshooting.md</a></strong> · BUILD <strong>§2.8</strong></td>
+</tr>
+<tr>
+<td>3 GG-PRE power</td>
+<td>Wiring OK; tubes-out rails OK; <strong>2026-11-24:</strong> <strong>+199 / −203 V</strong> at PRE terminal with <strong>V1–V3 in</strong> during scope work</td>
+</tr>
+<tr>
+<td>4 RCA / pot / star</td>
+<td><strong>Mostly done</strong> — Method B <strong><code>IN_GND</code> → ★</strong>. Strap-off was a measurement only. <strong>Buy</strong> a brass RCA pin spanner (3 notches) — <a href="BUILD.html">BUILD §1.3</a></td>
+</tr>
+<tr>
+<td>5 Test / tune</td>
+<td>Idle meter <strong>pass</strong> 2026-12-09. Scope <strong>partial</strong> (Phase C optional): <strong>~4.3 Vpp</strong> out, <strong>~4×</strong> div count, CH2 was on — retest with CH2 off if signing off scope. <strong>Current:</strong> <a href="gg-music-listen.html">gg-music-listen.md</a> Phase <strong>5.2</strong> — power amp <strong>down</strong>, pre first, pot ~9 o’clock. <strong>Do not</strong> mod PRE with clip resistors</td>
+</tr>
+<tr>
+<td>6 Chassis</td>
+<td>Not started</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Active fault</h2>
+<h3>PSU +200 sag — <strong>resolved (2026-11-24)</strong></h3>
+<p><strong>Q1</strong> (pair A) → <strong>STP3NK90ZFP</strong>; PRE loaded <strong>+199 / −203 V</strong> with all tubes.</p>
+<h3>Idle hum on <strong>both</strong> outputs — <strong>meter pass 2026-12-09</strong></h3>
+<p>Checklist: <strong><a href="gg-idle-hum.html">gg-idle-hum.md</a></strong>. Inputs were shorted for the 2026-12-09 meter pass. The “never shorted” note applied before that day.</p>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>OUT L 2.9 V / R 2.8 V AC</strong> (DMM), <strong>no DC</strong></td>
+<td>Not normal. Expect <strong>mV</strong> only after a real input short</td>
+</tr>
+<tr>
+<td>Nothing else connected</td>
+<td>Not a power-amp ground loop</td>
+</tr>
+<tr>
+<td>Loud noise at power-up, pot closed</td>
+<td>Pot is <strong>before</strong> V1/V2. <strong>V3 + 1 µF</strong> still pass the hum</td>
+</tr>
+<tr>
+<td><strong>2026-11-14</strong> “no hum”</td>
+<td><strong>Withdrawn.</strong> Inputs were not shorted</td>
+</tr>
+<tr>
+<td><strong>2026-11-25</strong> strap off</td>
+<td>OUT <strong>~1.4 V AC</strong>, volume down, inputs <strong>open</strong>. Not a fix. Put <strong><code>IN_GND</code> → ★</strong> back</td>
+</tr>
+</tbody></table>
+<p>Both channels match, so skip a one-channel output cap or one output tube. Shared path: <strong>LT1085 filament rail</strong> (BR3, C7/C8) or <strong>audio GND</strong>.</p>
+<p><strong>Cause of the output voltage:</strong> it was <strong>AC, not DC</strong>. One RCA body on the chassis put a second ground bond on the shared sleeve net, so both outputs read about <strong>2.9 V AC</strong> and <strong>0 V DC</strong>. Jack cleared 2026-12-08. Idle is now <strong>1 mV DC / 2 mV AC</strong>. The <strong>1.4 V AC</strong> with the generator on is the 1 kHz tone. <strong>2026-12-09 meter pass:</strong> inputs shorted, star on, pot down. <strong>OUT L and OUT R: 0.001 V DC, 0.002 V AC.</strong> <code>+12</code> <strong>12.61 V DC</strong>. Rails <strong>+198.2 / −203 V DC</strong>. The earlier ~2.9 V AC was with one RCA body touching the chassis; that jack is clear. Heater AC was not recorded.</p>
+<p><strong>2026-12-09 scope (not signed off):</strong> yellow IN <strong>1.33–1.59 Vpp</strong>, lumpy; cyan OUT <strong>4.24–4.30 Vpp</strong>, clean <strong>1 kHz</strong>. Ratio <strong>~3×</strong>. FNIRSI menus <strong>1:1</strong>. JDS6600 CH1 <strong>1 kHz, 1 V</strong>; <strong>CH2 was on at 10 kHz, 5 V</strong> — turn it off. Next pass: CH2 off, yellow ground clip on the signal sleeve, one channel then the other. Power amp still disconnected. Do not add resistors to the preamp board.</p>
+<hr>
+<h2>PSU → PRE wiring (confirmed)</h2>
+<table>
+<thead>
+<tr>
+<th>PSU screw</th>
+<th>→ PRE (top→bottom)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1 (<code>+</code>)</strong></td>
+<td><strong>+200V</strong></td>
+</tr>
+<tr>
+<td><strong>4 (<code>−</code>)</strong></td>
+<td><strong>−200V</strong></td>
+</tr>
+<tr>
+<td><strong>HR-X <code>+</code></strong></td>
+<td><strong>+12</strong></td>
+</tr>
+<tr>
+<td><strong>2+3+HR-X <code>−</code> junction</strong></td>
+<td><strong>GND</strong> (one wire)</td>
+</tr>
+</tbody></table>
+<p>Screw map: <strong>1 +</strong>, <strong>2 −</strong>, <strong>3 +</strong>, <strong>4 −</strong> (top→bottom).</p>
+<hr>
+<h2>Tubes (socket pin 1 = first hole clockwise from gap ~6 o’clock)</h2>
+<table>
+<thead>
+<tr>
+<th>Designation</th>
+<th>Position</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>V1</strong></td>
+<td>Top-left, near <strong>IN-R</strong></td>
+</tr>
+<tr>
+<td><strong>V2</strong></td>
+<td>Top-right, near <strong>IN-L</strong></td>
+</tr>
+<tr>
+<td><strong>V3</strong></td>
+<td>Centre (outputs); <strong>pins 4↔9</strong> bonded on PCB</td>
+</tr>
+</tbody></table>
+<p>Heater: pin <strong>5 → GND</strong> all; <strong>W202 ≈ 12.6 V</strong>.</p>
+<hr>
+<h2>Grounding</h2>
+<ul>
+<li><strong>PE:</strong> IEC + trafo geel-groen → chassis PE lug only.</li>
+<li><strong>Audio:</strong> single strap <strong><code>IN_GND</code> → ★</strong> (Method B). One RCA body had been touching the chassis; it is clear now. Idle outputs <strong>1 mV DC / 2 mV AC</strong> (2026-12-09, inputs shorted).</li>
+</ul>
+<hr>
+<h2>Bench gear</h2>
+<ul>
+<li><strong>JDS6600</strong> · <strong>FNIRSI-1014D</strong> (×10 probes)</li>
+<li><strong><a href="gg-scope-test.html">gg-scope-test.md</a></strong> · <strong><a href="gg-psu-troubleshooting.html">gg-psu-troubleshooting.md</a></strong></li>
+</ul>
+<hr>
+<h2>Key files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="BUILD.html">BUILD.md</a></td>
+<td>Checklist + log §11; <strong>§2.8</strong> PSU sag</td>
+</tr>
+<tr>
+<td><a href="gg-psu-troubleshooting.html">gg-psu-troubleshooting.md</a></td>
+<td>+200 sag procedure</td>
+</tr>
+<tr>
+<td><a href="gg-pre-amp-schematic.html">gg-pre-amp-schematic.md</a></td>
+<td>SRPP netlist §4</td>
+</tr>
+<tr>
+<td><a href="gg-idle-hum.html">gg-idle-hum.md</a></td>
+<td><strong>Current:</strong> idle hum, both outputs</td>
+</tr>
+<tr>
+<td><a href="gg-scope-test.html">gg-scope-test.md</a></td>
+<td>1 kHz scope after idle hum is in the mV range</td>
+</tr>
+<tr>
+<td><a href="gg-music-listen.html">gg-music-listen.md</a></td>
+<td><strong>Current:</strong> first music listen (BUILD §5.2)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Safety</h2>
+<p>±200 V / 400 V stack can <strong>kill</strong>. Discharge PSU caps before internal work. One hand in pocket when probing HV.</p>
+<hr>
+<h2>First message for new chat (copy/paste)</h2>
+<pre><code>Continue the Zero Zone GG kit build. Published docs: https://angelacoustics.github.io/gzlozone-gg-preamp/
+
+Read HANDOFF.md, BUILD.md, gg-psu-troubleshooting.md
+
+Reference build status: Q1 replaced with STP3NK90ZFP (2026-11-24). Rails with tubes +198.2 / -203 V, +12 = 12.61 V. Idle hum fix: one RCA body had touched the chassis (second ground bond); after clearance idle 2026-12-09 was 0.001 V DC, 0.002 V AC with inputs shorted. Scope: ~4.3 Vpp 1 kHz out, ~4× division count. Phase 5.2: gg-music-listen.md. Do not add resistors to the preamp board.
+</code></pre>
+<hr>
+<p><a href="index.html">← Project home</a> · <a href="BUILD.html">BUILD.md</a></p>
+
+  </main>
+  <footer class="foot">
+    <p>Published documentation: <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/">https://angelacoustics.github.io/gzlozone-gg-preamp/</a></p>
+    <p>GZLOZONE GG Preamp — Rozenblit grounded-grid line stage + PSU. ±200 V is lethal — work safely.</p>
+  </footer>
+</body>
+</html>

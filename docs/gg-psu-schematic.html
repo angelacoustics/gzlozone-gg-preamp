@@ -91,15 +91,15 @@
 <p>Seller: <strong>≤~40 mA</strong> per HV channel with default heatsinks; filament <strong>up to ~1–1.5 A</strong> class <strong>I</strong>.</p>
 <hr>
 <h2>2. Forming ±200 V from two HV channels <strong>C</strong> / <strong>I</strong></h2>
-<p><strong>As-built silk <strong>C</strong>:</strong> 4-screw <strong>VDC-OUT</strong> = two pairs <code>−</code> <code>+</code> <code>−</code> <code>+</code> (top→bottom); filament <strong>HR-X</strong> <code>−</code> <code>+</code>. Full checklist + measured columns: <a href="BUILD.html#25-high-voltage--strap-silk-accurate--easy-to-get-wrong">BUILD.md §2.5</a>.</p>
+<p><strong>As-built silk <strong>C</strong> (user-confirmed 2026-11-13):</strong> 4-screw <strong>VDC-OUT</strong> = two pairs <strong><code>+</code> <code>−</code> <code>+</code> <code>−</code></strong> (top→bottom = screws 1–4; pair A = 1–2, pair B = 3–4); filament <strong>HR-X</strong> <code>−</code> <code>+</code>. Full checklist + measured columns: <a href="BUILD.html#25-high-voltage--strap-silk-accurate--easy-to-get-wrong">BUILD.md §2.5</a>.</p>
 <p>Each pair is a floating ~+200 V regulator. Series them for bipolar rails (<strong>do not</strong> tie all minuses to ground):</p>
-<pre><code>Top VDC-OUT + ──────────────────────────► PRE +200V     (~+200 V vs GND)
+<pre><code>PSU 1 (+) ──────────────────────────────► PRE +200V     (~+200 V vs GND)
 
-Top VDC-OUT − ──┐
-Bottom VDC-OUT + ─┼── join at PSU ──────► PRE GND       (midpoint)
-HR-X − ───────────┘
+PSU 2 (−) ──┐
+PSU 3 (+) ──┼── join at PSU ───────────► PRE GND       (midpoint)
+HR-X  −  ───┘
 
-Bottom VDC-OUT − ───────────────────────► PRE −200V     (~−200 V vs GND)
+PSU 4 (−) ──────────────────────────────► PRE −200V     (~−200 V vs GND)
 
 HR-X + ─────────────────────────────────► PRE +12       (~+12–12.6 V vs GND)
 </code></pre>
@@ -149,24 +149,29 @@ HR-X + ────────────────────────�
 <thead>
 <tr>
 <th>Screw (top→bottom)</th>
+<th>Silk</th>
 <th>Role when strapped for ±200 V <strong>C</strong></th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>−</code></td>
-<td>→ <strong>GND</strong> midpoint (with bottom <code>+</code> and HR-X <code>−</code>)</td>
-</tr>
-<tr>
+<td>1</td>
 <td><code>+</code></td>
 <td>→ PRE <strong><code>+200V</code></strong></td>
 </tr>
 <tr>
+<td>2</td>
 <td><code>−</code></td>
-<td>→ PRE <strong><code>−200V</code></strong></td>
+<td>→ <strong>GND</strong> midpoint (with screw 3 and HR-X <code>−</code>)</td>
 </tr>
 <tr>
+<td>3</td>
 <td><code>+</code></td>
 <td>→ <strong>GND</strong> midpoint</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>−</code></td>
+<td>→ PRE <strong><code>−200V</code></strong></td>
 </tr>
 </tbody></table>
 <p>Read silk along board edge <strong>C</strong> (<a href="./pcb-photos/psu/04-overview-vdc-out.jpg">04-overview-vdc-out.jpg</a>). Channels may be swapped; rule: <strong>one <code>−</code> and the other <code>+</code> form GND</strong>.</p>
@@ -416,6 +421,7 @@ ADJ ◄── divider + VR1 (W202 2 kΩ) + R2 (10 kΩ) + (other **U** if any)
 
   </main>
   <footer class="foot">
+    <p>Published documentation: <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/">https://angelacoustics.github.io/gzlozone-gg-preamp/</a></p>
     <p>GZLOZONE GG Preamp — Rozenblit grounded-grid line stage + PSU. ±200 V is lethal — work safely.</p>
   </footer>
 </body>

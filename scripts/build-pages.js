@@ -7,23 +7,30 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "docs");
+/** Canonical published docs (GitHub Pages). */
+const SITE_URL = "https://angelacoustics.github.io/gzlozone-gg-preamp/";
 let marked;
 
 const MD_FILES = [
   "README.md",
   "BUILD.md",
-  "preferences.md",
+  "HANDOFF.md",
+  "gg-scope-test.md",
+  "gg-idle-hum.md",
+  "gg-music-listen.md",
   "marantz-7-vs-gg-reference.md",
   "gg-pre-amp-schematic.md",
   "gg-pre-component-id.md",
   "gg-pre-pcb-reverse-engineering.md",
   "gg-psu-schematic.md",
+  "gg-psu-troubleshooting.md",
   "gg-psu-component-id.md",
   "gg-psu-pcb-reverse-engineering.md",
   "gg-pre/README.md",
   "gg-psu/README.md",
   "gg-psu/transformer.md",
   "sketches/README.md",
+  "GITHUB-PAGES.md",
 ];
 
 const COPY_DIRS = ["pcb-photos", "sketches"];
@@ -116,6 +123,7 @@ function pageTemplate({ title, bodyHtml, depth }) {
 ${bodyHtml}
   </main>
   <footer class="foot">
+    <p>Published documentation: <a href="${SITE_URL}">${SITE_URL}</a></p>
     <p>GZLOZONE GG Preamp — Rozenblit grounded-grid line stage + PSU. ±200 V is lethal — work safely.</p>
   </footer>
 </body>

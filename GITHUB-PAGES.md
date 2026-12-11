@@ -2,9 +2,11 @@
 
 **GZLOZONE GG Preamp** — Rozenblit grounded-grid (GG) line stage + matching PSU.
 
-The static site is generated into the **`docs/`** folder.
+**Live site (canonical for builders):** [https://angelacoustics.github.io/gzlozone-gg-preamp/](https://angelacoustics.github.io/gzlozone-gg-preamp/)
 
-**Repo:** https://github.com/angelacoustics/gzlozone-gg-preamp
+The static site is generated into the **`docs/`** folder and deployed from branch **`main`**.
+
+**Source repo:** https://github.com/angelacoustics/gzlozone-gg-preamp
 
 ## 2. Build the site locally (after doc edits)
 

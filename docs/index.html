@@ -19,6 +19,7 @@
   </header>
   <main class="doc">
 <h1>GZLOZONE GG Preamp</h1>
+<p><strong>Published docs (read online):</strong> <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/">https://angelacoustics.github.io/gzlozone-gg-preamp/</a> — workshop guide, troubleshooting, photos. This repository is the source; run <code>npm run build:pages</code> after edits (<a href="GITHUB-PAGES.html">GITHUB-PAGES.md</a>).</p>
 <p><strong>Rozenblit grounded-grid (GG) line stage + matching PSU</strong> — reverse-engineered documentation for the Zero Zone / GZLOZONE <strong>GG-PRE</strong> + <strong>GG-PSU</strong> kit pair. This is <strong>not</strong> a Marantz Model 7 circuit (see <a href="marantz-7-vs-gg-reference.html">comparison notes</a> if you want that context).</p>
 <hr>
 <h2>Two boards — two doc sections</h2>
@@ -45,7 +46,7 @@
          │
     GG-PSU ──±200 V, +12, GND──► GG-PRE AMP ──► IN / OUT (stereo)
 </code></pre>
-<p><strong>Step-by-step assembly:</strong> <a href="BUILD.html">BUILD.md</a> (trafo, PSU, preamp, IEC, Alps pot, RCAs, star ground).</p>
+<p><strong>Step-by-step assembly:</strong> <a href="BUILD.html">BUILD.md</a> (trafo, PSU, preamp, IEC, Alps pot, RCAs, star ground).<br><strong>PSU +200 V sag:</strong> <a href="gg-psu-troubleshooting.html">gg-psu-troubleshooting.md</a>.<br><strong>Idle hum checklist:</strong> <a href="gg-idle-hum.html">gg-idle-hum.md</a> (RCA isolation, star ground, shorted inputs).<br><strong>Optional 1 kHz check:</strong> <a href="gg-scope-test.html">gg-scope-test.md</a>.<br><strong>First music listen:</strong> <a href="gg-music-listen.html">gg-music-listen.md</a> (Phase 5.2).</p>
 <p>Transformer details: <a href="gg-psu/transformer.html">gg-psu/transformer.md</a> (<strong>NL/EU: 230 V, 50 Hz</strong>, RED–GRY series primary).</p>
 <p><strong>Safety:</strong> ±200 V is lethal. Discharge electrolytics before probing either board.</p>
 <hr>
@@ -89,6 +90,30 @@
 <td><strong>Workshop build guide</strong> — phased checklists, wiring, measurements</td>
 </tr>
 <tr>
+<td><a href="gg-idle-hum.html">gg-idle-hum.md</a></td>
+<td><strong>Idle hum on both outputs</strong> — star, shorted inputs, heater rail, then scope branch</td>
+</tr>
+<tr>
+<td><a href="gg-scope-test.html">gg-scope-test.md</a></td>
+<td>Optional <strong>1 kHz</strong> scope/generator pass (Phase 5.2a)</td>
+</tr>
+<tr>
+<td><a href="gg-music-listen.html">gg-music-listen.md</a></td>
+<td><strong>First line-level listen</strong> — grounding, level, L/R check (Phase 5.2)</td>
+</tr>
+<tr>
+<td><a href="gg-psu-troubleshooting.html">gg-psu-troubleshooting.md</a></td>
+<td><strong>+200 V sag under load</strong> — PSU pair A (Q1) cold check and load test</td>
+</tr>
+<tr>
+<td><a href="HANDOFF.html">HANDOFF.md</a></td>
+<td><strong>Reference build status</strong> — what the documented unit already measured</td>
+</tr>
+<tr>
+<td><a href="GITHUB-PAGES.html">GITHUB-PAGES.md</a></td>
+<td>Publish static docs on GitHub Pages</td>
+</tr>
+<tr>
 <td><a href="./pcb-photos/build/">pcb-photos/build/</a></td>
 <td>Chassis / inlet build progress photos</td>
 </tr>
@@ -97,12 +122,12 @@
 <td>Marantz 7 vs GG kit map, roles, <strong>star grounding</strong></td>
 </tr>
 <tr>
-<td><a href="preferences.html">preferences.md</a></td>
-<td>Where docs are stored, conventions</td>
+<td><a href="./sketches/">sketches/</a></td>
+<td>Hand-drawn–style schematics and SVG exports</td>
 </tr>
 <tr>
-<td><a href="./sketches/">sketches/</a></td>
-<td>Hand-drawn–style schematics (user pencil sketch + SVG)</td>
+<td><a href="./tools/">tools/</a></td>
+<td>Printable <strong>RCA knurl spanner</strong> (STL) — see <a href="BUILD.html">BUILD.md §1.3</a></td>
 </tr>
 </tbody></table>
 <p>Board-specific schematics live under <strong>GG-PRE</strong> or <strong>GG-PSU</strong> hubs above.</p>
@@ -115,6 +140,7 @@
 
   </main>
   <footer class="foot">
+    <p>Published documentation: <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/">https://angelacoustics.github.io/gzlozone-gg-preamp/</a></p>
     <p>GZLOZONE GG Preamp — Rozenblit grounded-grid line stage + PSU. ±200 V is lethal — work safely.</p>
   </footer>
 </body>

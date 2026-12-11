@@ -2,7 +2,7 @@
 
 # Preferences
 
-- **Documentation location:** Keep all project docs in this local folder (`Marantz 7 preamp clone` under Downloads). Do not put user-facing docs only in a cloud Project store. (2026-11-08)
+- **Documentation location:** Keep build guides in this repository (`BUILD.md`, board READMEs, `gg-*` workbooks). Edit Markdown here, then run `npm run build:pages` before pushing so GitHub Pages stays in sync.
 - **Hardware build guide:** [BUILD.md](./BUILD.md) — authoritative step-by-step for trafo, PSU, preamp, inlet, Alps, RCAs. (2026-11-10)
 - **Marantz vs GG / grounding:** [marantz-7-vs-gg-reference.md](./marantz-7-vs-gg-reference.md) (2026-11-10)
 

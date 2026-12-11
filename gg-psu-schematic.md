@@ -69,18 +69,18 @@ Seller: **≤~40 mA** per HV channel with default heatsinks; filament **up to ~1
 
 ## 2. Forming ±200 V from two HV channels **C** / **I**
 
-**As-built silk **C**:** 4-screw **VDC-OUT** = two pairs `−` `+` `−` `+` (top→bottom); filament **HR-X** `−` `+`. Full checklist + measured columns: [BUILD.md §2.5](./BUILD.md#25-high-voltage--strap-silk-accurate--easy-to-get-wrong).
+**As-built silk **C** (user-confirmed 2026-11-13):** 4-screw **VDC-OUT** = two pairs **`+` `−` `+` `−`** (top→bottom = screws 1–4; pair A = 1–2, pair B = 3–4); filament **HR-X** `−` `+`. Full checklist + measured columns: [BUILD.md §2.5](./BUILD.md#25-high-voltage--strap-silk-accurate--easy-to-get-wrong).
 
 Each pair is a floating ~+200 V regulator. Series them for bipolar rails (**do not** tie all minuses to ground):
 
 ```
-Top VDC-OUT + ──────────────────────────► PRE +200V     (~+200 V vs GND)
+PSU 1 (+) ──────────────────────────────► PRE +200V     (~+200 V vs GND)
 
-Top VDC-OUT − ──┐
-Bottom VDC-OUT + ─┼── join at PSU ──────► PRE GND       (midpoint)
-HR-X − ───────────┘
+PSU 2 (−) ──┐
+PSU 3 (+) ──┼── join at PSU ───────────► PRE GND       (midpoint)
+HR-X  −  ───┘
 
-Bottom VDC-OUT − ───────────────────────► PRE −200V     (~−200 V vs GND)
+PSU 4 (−) ──────────────────────────────► PRE −200V     (~−200 V vs GND)
 
 HR-X + ─────────────────────────────────► PRE +12       (~+12–12.6 V vs GND)
 ```
@@ -104,12 +104,12 @@ HR-X + ────────────────────────�
 
 ### VDC-OUT (4-screw block = 2× `−`/`+`) **C**
 
-| Screw (top→bottom) | Role when strapped for ±200 V **C** |
-|--------------------|-------------------------------------|
-| `−` | → **GND** midpoint (with bottom `+` and HR-X `−`) |
-| `+` | → PRE **`+200V`** |
-| `−` | → PRE **`−200V`** |
-| `+` | → **GND** midpoint |
+| Screw (top→bottom) | Silk | Role when strapped for ±200 V **C** |
+|--------------------|------|-------------------------------------|
+| 1 | `+` | → PRE **`+200V`** |
+| 2 | `−` | → **GND** midpoint (with screw 3 and HR-X `−`) |
+| 3 | `+` | → **GND** midpoint |
+| 4 | `−` | → PRE **`−200V`** |
 
 Read silk along board edge **C** ([04-overview-vdc-out.jpg](./pcb-photos/psu/04-overview-vdc-out.jpg)). Channels may be swapped; rule: **one `−` and the other `+` form GND**.
 

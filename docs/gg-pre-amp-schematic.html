@@ -219,32 +219,36 @@
 </ul>
 <hr>
 <h2>4. Per-channel schematic (netlist style)</h2>
-<p>Reference designators below are <strong>assigned for this document</strong> (board has no readable R/C numbers). Values marked <strong>U</strong> must be verified with a meter.</p>
-<h3>Right channel (mirror for left: V1→V2, CoutR→CoutL, IN-R→IN-L, OUT-R→OUT-L)</h3>
-<pre><code>                         +200V
-                           │
-                        Ra_gg   (plate load of GG section)     U value
-                           │
-                           ├──► (optional couple / direct) ──► G of V3 out-CF
-                           │
-                      [V1 GG]  plate = A_gg
-                      grid ──► AC ground (hard GND or via bypass)   I
-                      cathode ─┬── tied / coupled to CF cathode    I
-                               │
-                         [V1 CF]  plate → +200V (direct or small R) I
-                          grid ◄── Rin ◄── IN-R                    I / U Rin
-                      cathode ─┴── Rk_cf ──► −200V                 I / U Rk
-                           │
-                      feedback network (likely from out-CF / Cout)  I / U
+<p>Board ink resistors <strong>R1–R14</strong> <strong>C</strong> (<a href="./pcb-photos/component-side-resistors-numbered.jpg">numbered photo</a>). Socket-level continuity <strong>C</strong> (2026-11-16/17, user meter, tubes removed). Topology is <strong>mu-follower / SRPP stack</strong>: V1/V2 dual triode + <strong>V3</strong> half as <strong>cathode follower output</strong> per channel — not “separate CF→GG→CF” with independent V3 −200 tails.</p>
+<h3>Right channel (<strong>V1</strong> + <strong>V3</strong> pin 7/8) — continuity proven</h3>
+<p>Left channel: <strong>V2</strong> + <strong>V3</strong> pin 2/3 (<strong>R6</strong>, <strong>R8</strong>, <strong>R10</strong> mirror of <strong>R5</strong>, <strong>R7</strong>, <strong>R9</strong>).</p>
+<pre><code>IN-R ──► (input network R2 area) ──► grids pin 2 / pin 7
 
-      +200V
-        │
-     Ra_cf_out (or plate direct to +200V)                          U
-        │
-   [V3 out-CF] plate
-        grid ◄── from GG plate (DC or AC couple)                   I
-     cathode ──┬──► CoutR (1.0 µF) ──► OUT-R                       C path
-               └── Rk_out ──► −200V or GND                         I / U
++200V ── R5 (30 kΩ) ──► V1 pin 1 (plate, section A)
+       │
+       └── V3 plate pin 1 &amp; 6 (≈0 Ω to +200V) ──► output CF anodes
+
+V3 pin 8 (cathode, OUT-R) ──┬── 1.0 µF CoutR ──► OUT-R  (AC only)
+                            │
+                            ├── R9 (3 kΩ) ──► V1 pin 6 (plate B)
+                            └── R7 (10 kΩ) ──► V3 pin 7 (grid)
+
+V1 pin 3 ↔ pin 8 (≈0 Ω) cathodes tied
+    └── 50 kΩ class tail ──► −200V   (same net both cathodes)
+
+V1 pin 6 → +200V reads OL with V3 removed — **expected**: B+ for plate B is
+           through V3 (R9 → V3 cathode → V3 plate → +200V), not a second Ra on V1.
+
+R11/R12 (20 kΩ): one end GND; R12 ties R10/V2 path to V3 pin 3; R11 on OUT-R network.
+R13/R14 (100 kΩ): OUT L/R bleed / grid leak strings.
+</code></pre>
+<h3>Signal / DC flow (right channel)</h3>
+<pre><code class="language-text">Audio:  IN-R → V1 (A+B) → drives V3 grid (R7) while V3 cathode is output node
+        → CoutR → OUT-R
+
+DC:     V1 section A: +200 ──30k── plate A ──triode── cathodes ──50k── −200
+        V1 section B + V3: SRPP stack (R9 bias, R7 grid stop); V3 cathode DC
+        referenced via R9/R10 to driver plates — **not** a separate V3 Rk to −200 on this PCB
 </code></pre>
 <h3>Shared / power</h3>
 <pre><code>+200V ── Cdec+ ── GND     electrolytic; silkscreen 22µF-250V     C silk / U rail assign
@@ -253,20 +257,9 @@
 GND   ── IN/OUT center pins, ground pour                           C
 </code></pre>
 <h3>Functional block diagram (stereo)</h3>
-<pre><code>                    +200V / −200V / +12 / GND
-                              │
-         ┌────────────────────┼────────────────────┐
-         │                    │                    │
-      IN-R                 heaters              IN-L
-         │                    │                    │
-      ┌──┴──┐              ┌──┴──┐              ┌──┴──┐
-      │ V1  │              │ V3  │              │ V2  │
-      │CF+GG│────► half ──►│2×CF │◄── half ─────│CF+GG│
-      └─────┘              └──┬──┘              └─────┘
-                              │
-                    CoutR / CoutL (1.0 µF)
-                              │
-                         OUT-R / OUT-L
+<pre><code>      IN-R ──► V1 (12AU7, 2 sections) ──R7/R9──► V3 half (pins 7/8) ──CoutR──► OUT-R
+      IN-L ──► V2 ──R8/R10──► V3 half (pins 2/3) ──CoutL──► OUT-L
+                         V3 plates direct +200V
 </code></pre>
 <hr>
 <h2>5. BOM table (photo-derived)</h2>
@@ -414,8 +407,8 @@ GND   ── IN/OUT center pins, ground pour                           C
 <hr>
 <h2>7. Assumptions and uncertainties</h2>
 <ol>
-<li><strong>Topology</strong> is Rozenblit-style CF→GG→CF with V1/V2 as channel front-ends and V3 as dual output CF — strong layout fit, not continuity-proven.</li>
-<li><strong>Exact pin map</strong> (which V1 half is CF vs GG; which V3 pins feed CoutR vs CoutL) needs a buzz-out.</li>
+<li><strong>Topology</strong> <strong>C</strong> (2026-11-17): V1/V2 dual triode + V3 <strong>mu-follower / SRPP output</strong> per channel; see §4. Seller “CF→GG→CF” literature is a functional analogue, not a 1:1 netlist.</li>
+<li><strong>Pin map</strong> <strong>C</strong> for right channel: V1 pin <strong>6</strong> → <strong>R7</strong> → V3 pin <strong>7</strong>; <strong>R9</strong> → V3 pin <strong>8</strong>; V1 pin <strong>1</strong> → <strong>R5</strong> → +200 V; cathodes <strong>3+8</strong> tied, <strong>~50 kΩ</strong> → −200 V. Left: V2 pin <strong>6</strong> → <strong>R8/R10</strong> → V3 pins <strong>2/3</strong>.</li>
 <li><strong>Most resistor values</strong> are not trustworthy from these photos alone.</li>
 <li><strong>Heater series vs parallel</strong> unresolved (<code>+12</code> silk vs apparent 4–5 bridging).</li>
 <li><strong>Which electrolytic is on +200 vs −200</strong> unresolved (both are HV rail filters <strong>I</strong>).</li>
@@ -449,6 +442,7 @@ GND   ── IN/OUT center pins, ground pour                           C
 
   </main>
   <footer class="foot">
+    <p>Published documentation: <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/">https://angelacoustics.github.io/gzlozone-gg-preamp/</a></p>
     <p>GZLOZONE GG Preamp — Rozenblit grounded-grid line stage + PSU. ±200 V is lethal — work safely.</p>
   </footer>
 </body>

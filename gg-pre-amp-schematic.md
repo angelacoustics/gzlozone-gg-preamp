@@ -99,35 +99,43 @@ Socket key / gap on V1 and V2: approximately **6 o’clock** (toward board botto
 
 ## 4. Per-channel schematic (netlist style)
 
-Reference designators below are **assigned for this document** (board has no readable R/C numbers). Values marked **U** must be verified with a meter.
+Board ink resistors **R1–R14** **C** ([numbered photo](./pcb-photos/component-side-resistors-numbered.jpg)). Socket-level continuity **C** (2026-11-16/17, user meter, tubes removed). Topology is **mu-follower / SRPP stack**: V1/V2 dual triode + **V3** half as **cathode follower output** per channel — not “separate CF→GG→CF” with independent V3 −200 tails.
 
-### Right channel (mirror for left: V1→V2, CoutR→CoutL, IN-R→IN-L, OUT-R→OUT-L)
+### Right channel (**V1** + **V3** pin 7/8) — continuity proven
+
+Left channel: **V2** + **V3** pin 2/3 (**R6**, **R8**, **R10** mirror of **R5**, **R7**, **R9**).
 
 ```
-                         +200V
-                           │
-                        Ra_gg   (plate load of GG section)     U value
-                           │
-                           ├──► (optional couple / direct) ──► G of V3 out-CF
-                           │
-                      [V1 GG]  plate = A_gg
-                      grid ──► AC ground (hard GND or via bypass)   I
-                      cathode ─┬── tied / coupled to CF cathode    I
-                               │
-                         [V1 CF]  plate → +200V (direct or small R) I
-                          grid ◄── Rin ◄── IN-R                    I / U Rin
-                      cathode ─┴── Rk_cf ──► −200V                 I / U Rk
-                           │
-                      feedback network (likely from out-CF / Cout)  I / U
+IN-R ──► (input network R2 area) ──► grids pin 2 / pin 7
 
-      +200V
-        │
-     Ra_cf_out (or plate direct to +200V)                          U
-        │
-   [V3 out-CF] plate
-        grid ◄── from GG plate (DC or AC couple)                   I
-     cathode ──┬──► CoutR (1.0 µF) ──► OUT-R                       C path
-               └── Rk_out ──► −200V or GND                         I / U
++200V ── R5 (30 kΩ) ──► V1 pin 1 (plate, section A)
+       │
+       └── V3 plate pin 1 & 6 (≈0 Ω to +200V) ──► output CF anodes
+
+V3 pin 8 (cathode, OUT-R) ──┬── 1.0 µF CoutR ──► OUT-R  (AC only)
+                            │
+                            ├── R9 (3 kΩ) ──► V1 pin 6 (plate B)
+                            └── R7 (10 kΩ) ──► V3 pin 7 (grid)
+
+V1 pin 3 ↔ pin 8 (≈0 Ω) cathodes tied
+    └── 50 kΩ class tail ──► −200V   (same net both cathodes)
+
+V1 pin 6 → +200V reads OL with V3 removed — **expected**: B+ for plate B is
+           through V3 (R9 → V3 cathode → V3 plate → +200V), not a second Ra on V1.
+
+R11/R12 (20 kΩ): one end GND; R12 ties R10/V2 path to V3 pin 3; R11 on OUT-R network.
+R13/R14 (100 kΩ): OUT L/R bleed / grid leak strings.
+```
+
+### Signal / DC flow (right channel)
+
+```text
+Audio:  IN-R → V1 (A+B) → drives V3 grid (R7) while V3 cathode is output node
+        → CoutR → OUT-R
+
+DC:     V1 section A: +200 ──30k── plate A ──triode── cathodes ──50k── −200
+        V1 section B + V3: SRPP stack (R9 bias, R7 grid stop); V3 cathode DC
+        referenced via R9/R10 to driver plates — **not** a separate V3 Rk to −200 on this PCB
 ```
 
 ### Shared / power
@@ -142,20 +150,9 @@ GND   ── IN/OUT center pins, ground pour                           C
 ### Functional block diagram (stereo)
 
 ```
-                    +200V / −200V / +12 / GND
-                              │
-         ┌────────────────────┼────────────────────┐
-         │                    │                    │
-      IN-R                 heaters              IN-L
-         │                    │                    │
-      ┌──┴──┐              ┌──┴──┐              ┌──┴──┐
-      │ V1  │              │ V3  │              │ V2  │
-      │CF+GG│────► half ──►│2×CF │◄── half ─────│CF+GG│
-      └─────┘              └──┬──┘              └─────┘
-                              │
-                    CoutR / CoutL (1.0 µF)
-                              │
-                         OUT-R / OUT-L
+      IN-R ──► V1 (12AU7, 2 sections) ──R7/R9──► V3 half (pins 7/8) ──CoutR──► OUT-R
+      IN-L ──► V2 ──R8/R10──► V3 half (pins 2/3) ──CoutL──► OUT-L
+                         V3 plates direct +200V
 ```
 
 ---
@@ -208,8 +205,8 @@ Numbering matches ink on the component-side overview photo.
 
 ## 7. Assumptions and uncertainties
 
-1. **Topology** is Rozenblit-style CF→GG→CF with V1/V2 as channel front-ends and V3 as dual output CF — strong layout fit, not continuity-proven.
-2. **Exact pin map** (which V1 half is CF vs GG; which V3 pins feed CoutR vs CoutL) needs a buzz-out.
+1. **Topology** **C** (2026-11-17): V1/V2 dual triode + V3 **mu-follower / SRPP output** per channel; see §4. Seller “CF→GG→CF” literature is a functional analogue, not a 1:1 netlist.
+2. **Pin map** **C** for right channel: V1 pin **6** → **R7** → V3 pin **7**; **R9** → V3 pin **8**; V1 pin **1** → **R5** → +200 V; cathodes **3+8** tied, **~50 kΩ** → −200 V. Left: V2 pin **6** → **R8/R10** → V3 pins **2/3**.
 3. **Most resistor values** are not trustworthy from these photos alone.
 4. **Heater series vs parallel** unresolved (`+12` silk vs apparent 4–5 bridging).
 5. **Which electrolytic is on +200 vs −200** unresolved (both are HV rail filters **I**).

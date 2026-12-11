@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Idle hum — both outputs</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">GZLOZONE GG Preamp</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="BUILD.html">Build guide</a>
+      <a href="marantz-7-vs-gg-reference.html">Star ground</a>
+    </nav>
+  </header>
+  <main class="doc">
+<p><a href="BUILD.html">← BUILD.md</a> · <a href="index.html">Project home</a></p>
+<h1>Idle hum — both outputs</h1>
+<p>Working checklist for the hum that has been present whenever this preamp is powered. Do this <strong>before</strong> <a href="gg-scope-test.html">gg-scope-test.md</a> Phase C. No parts change on the first pass except putting the star strap back.</p>
+<p><strong>There is no quiet baseline.</strong> Inputs were not shorted until 2026-12-08. BUILD §5.1 “no hum” on 2026-11-14 is withdrawn.</p>
+<h2>Cause of the voltage on the outputs</h2>
+<p>There was <strong>no DC fault</strong>. Every output reading before the fix was <strong>AC</strong>, with the meter on DC at about <strong>0 V</strong>. The <strong>~2.9 V</strong> (star on) and <strong>~1.4 V</strong> (star lifted, inputs open) were AC.</p>
+<p><strong>Cause:</strong> one RCA body was touching the chassis. The sleeves were already on the board ground (0.2 Ω), and the star strap was a second connection of that same ground to the chassis. The jack body made a third path, at the panel. Hum current in the chassis then showed up as volts of AC between every output centre pin and its sleeve. Both channels share that ground, so both jacks read the same. It was not a leaky 1 µF coupler, not one half of V3, and not the heater rail: those parts were not changed, and after the jack was lifted off the panel the idle output fell to <strong>1 mV DC</strong> and <strong>2 mV AC</strong>.</p>
+<p>The later <strong>1.4 V AC</strong> with the generator connected is a different number. It is the <strong>1 kHz</strong> test tone (about <strong>4 Vpp</strong> on the scope). It is not the hum.</p>
+<h2>Already measured (not the retest)</h2>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Power-up blast, volume fully down</td>
+<td>Alps is <strong>before</strong> V1/V2. V3 and the 1 µF output caps stay live</td>
+</tr>
+<tr>
+<td>OUT AC, nothing else connected</td>
+<td><strong>~2.9 V L / ~2.8 V R</strong> with <code>IN_GND</code> → ★, <strong>no DC</strong></td>
+</tr>
+<tr>
+<td>Strap off</td>
+<td><strong>~1.4 V AC</strong>, volume down, <strong>inputs open</strong>. Not a fix. Not a retest</td>
+</tr>
+<tr>
+<td>Both channels together</td>
+<td>Not one output cap, one bleed (R13/R14), or one output tube</td>
+</tr>
+<tr>
+<td>HV, tubes in</td>
+<td><strong>+199 / −203 V</strong></td>
+</tr>
+</tbody></table>
+<p>Heaters are <strong>series 12.6 V</strong>, pin <strong>5 → GND</strong> on every socket (<a href="BUILD.html">BUILD.md</a> §3.1). Not 6.3 V, not pins 4+5 tied, not a 7812. Filament path (<a href="gg-psu-schematic.html">gg-psu-schematic.md</a>): <strong>BLU 14 V → BR3 (KBP307) → C7+C8 (4700 µF/25 V) → U1 LT1085 → PRE <code>+12</code></strong>. Measure that rail at the <strong><code>+12</code> and <code>GND</code> screws</strong>. Pins 1 and 6 are anodes. Do not probe them.</p>
+<h2>Safety</h2>
+<p>±200 V can kill. Power amp and speakers stay disconnected. Scope probe stays <strong>×10</strong>. Do not put it on tube pins or HV nodes. Before ohms or an underside look: mains plug out, PSU electrolytics discharged. One hand clear of the chassis on any live check.</p>
+<h2>1. Star back on (unplugged)</h2>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> Refit <strong>one</strong> conductor: <strong><code>IN_GND</code> → ★</strong>, lug on bare metal. Leave it on for every later step. <em>(2026-12-07)</em></li>
+<li><input checked="" disabled="" type="checkbox"> No second audio-to-chassis wire. PE (geel-groen) stays on the IEC / transformer lug. OUT sleeves do not get their own chassis screw. <em>(2026-12-07, as checked)</em></li>
+</ul>
+<h2>2. Look, do not reflow (plug out, caps bled)</h2>
+<p>Dull, balled, or cracked joints only. Do not reflow until the electrical checks name the area.</p>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> PRE: tube sockets, especially <strong>V3</strong>, IN/OUT screw terminals, RCA ground pads, star lug <em>(2026-12-07, looked OK)</em></li>
+<li><input checked="" disabled="" type="checkbox"> PSU: <strong>LT1085</strong> joints, <strong>C7/C8</strong>, <strong>BR3</strong>, replaced <strong>Q1</strong> heatsink joints <em>(2026-12-07, looked OK)</em></li>
+</ul>
+<h2>3. Continuity (still unplugged)</h2>
+<p>Black lead on the PRE <strong><code>GND</code> screw</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Expect</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Each <strong>OUT</strong> sleeve → <code>GND</code></td>
+<td>~0 Ω. Open or tens of ohms: do not trust a later voltage on that jack</td>
+<td><strong>0.2 Ω</strong> each <em>(2026-12-07)</em></td>
+</tr>
+<tr>
+<td>Each <strong>IN</strong> sleeve → <code>GND</code></td>
+<td>~0 Ω</td>
+<td><strong>0.2 Ω</strong> each <em>(2026-12-07)</em></td>
+</tr>
+<tr>
+<td><code>IN_GND</code> → ★</td>
+<td>~0 Ω, and only that one audio wire on the bolt</td>
+<td><strong>0.2 Ω</strong> <em>(2026-12-07)</em></td>
+</tr>
+<tr>
+<td>RCA bodies vs chassis metal</td>
+<td>Clear. Sleeves reach the chassis only through the strap</td>
+<td><strong>Pass</strong> <em>(2026-12-08)</em>. One jack had been touching the panel; now clear. Strap refitted</td>
+</tr>
+</tbody></table>
+<p><strong>0.2 Ω</strong> is a real connection (lead resistance). Sleeves are on board ground. A floating jack ground is ruled out.</p>
+<p><strong>2026-12-08.</strong> With the star lug lifted, sleeve-to-bare-chassis was still about <strong>0.1 Ω</strong> on every RCA. One jack body was touching the chassis. That single extra bond put the whole ground net on the panel. The jack is now clear of the chassis. Sleeve-to-bare-chassis with the strap lifted is <strong>open</strong>. The star lug is <strong>back on</strong>. Check passed.</p>
+<h2>4. Short both inputs (still unplugged)</h2>
+<p>Volume fully down only parks the wiper. The jack centre stays open. Unplug the generator and any source first.</p>
+<ul>
+<li><input disabled="" type="checkbox"> Two RCA plugs with centre soldered to the sleeve (no resistor), one in <strong>IN L</strong> and one in <strong>IN R</strong>. Keep each plug shell off the metal panel.</li>
+<li><input disabled="" type="checkbox"> Or one short wire per IN jack, centre lug to <strong>that jack’s</strong> sleeve. Do not join the two centres and leave the sleeves out.</li>
+</ul>
+<p>Confirm, power still off:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Expect</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IN L centre → IN L sleeve</td>
+<td>~0 Ω</td>
+<td><strong>0.1 Ω</strong> <em>(2026-12-08)</em></td>
+</tr>
+<tr>
+<td>IN R centre → IN R sleeve</td>
+<td>~0 Ω</td>
+<td><strong>0.1 Ω</strong> <em>(2026-12-08)</em></td>
+</tr>
+<tr>
+<td>Pot fully counter-clockwise: <code>IN-L</code> screw → <code>GND</code></td>
+<td>a few ohms on a low range</td>
+<td><strong>1.7 Ω</strong> <em>(2026-12-08)</em>. An earlier <strong>0.L</strong> was the wrong terminal</td>
+</tr>
+<tr>
+<td><code>IN-R</code> screw → <code>GND</code></td>
+<td>a few ohms on a low range</td>
+<td><strong>1.7 Ω</strong> <em>(2026-12-08)</em></td>
+</tr>
+</tbody></table>
+<p>The <code>IN-L</code> screw is on the GG-PRE board, not on the rear jack. Green 3-pin block, <strong>top centre</strong>, component side, with the 4-pin power connector on the right edge. Left to right the screws are <strong>IN-R</strong>, <strong>GND</strong>, <strong>IN-L</strong>. <code>IN-L</code> is the right-hand screw, the one toward V2 and the power connector. The wire on it is the left-channel pot wiper.</p>
+<p><strong>2026-12-08:</strong> the first <strong>0.L</strong> readings were the wrong terminal. On the correct 3-pin block, both wipers read <strong>1.7 Ω</strong> to <code>GND</code> with the pot fully down. Step 4 passes. Section 5 is next. Power amp and speakers stay disconnected.</p>
+<h2>5. Meter pass</h2>
+<p>Star on, shorts in, pot fully counter-clockwise, tubes warm about two minutes, no generator, no power amp. Black lead on GND. <strong>DC first, then AC.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Expect if healthy</th>
+<th>DC</th>
+<th>AC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PRE <code>+12</code> → <code>GND</code></td>
+<td>DC ~<strong>12.6 V</strong>, AC ~<strong>0.00 V</strong>. <strong>≥ 0.5 V AC</strong> fails the heater rail</td>
+<td><strong>12.61 V DC</strong> <em>(2026-12-09)</em>. AC not recorded</td>
+<td></td>
+</tr>
+<tr>
+<td>Rear <strong>OUT L</strong> jack: centre pin → outer ring of that same jack</td>
+<td><strong>0 V DC</strong>, well under <strong>~50 mV AC</strong></td>
+<td><strong>0.001 V</strong></td>
+<td><strong>0.002 V</strong></td>
+</tr>
+<tr>
+<td>Rear <strong>OUT R</strong> jack: same, on the other output jack</td>
+<td>same</td>
+<td><strong>0.001 V</strong></td>
+<td><strong>0.002 V</strong></td>
+</tr>
+<tr>
+<td><code>+200</code> → <code>GND</code> (optional)</td>
+<td>DC already known. More than a few tens of mV AC on <strong>both</strong> rails can hum both channels</td>
+<td><strong>198.2 V DC</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><code>−200</code> → <code>GND</code> (optional)</td>
+<td>same</td>
+<td><strong>−203 V DC</strong></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>The OUT rows are the <strong>rear output RCA holes</strong>, the pair that goes to the power amp. Leave them empty. They are not the green screws on the board, and they are not the input jacks you shorted.</p>
+<p>On one output hole, one probe touches the <strong>pin in the middle</strong>. The other probe touches the <strong>outer metal ring of that same hole</strong>. Then move both probes to the other output hole. The jack whose centre wire lands on the board’s <strong>OUT-L</strong> screw (bottom 3-pin block, right-hand screw, next to <strong>OUT GND</strong>) is the left channel.</p>
+<p><strong>2026-12-09 pass.</strong> Inputs shorted, star on, the RCA body that had been touching the chassis is clear. Both outputs <strong>1 mV DC</strong> and <strong>2 mV AC</strong>. Heater <strong>12.61 V DC</strong>. Rails <strong>+198.2 / −203 V DC</strong>. Idle output is in the millivolt range. Heater <strong>AC</strong> was not written down; the output readings already show it is not putting volts on the jacks.</p>
+<p>Do not turn <strong>W202</strong> in this pass.</p>
+<h2>6. Branch — stop at the first failed row</h2>
+<p>One change at a time. Speakers stay off until idle AC is in the millivolt range.</p>
+<p><strong>Heater AC ≥ 0.5 V.</strong> Scope PRE <code>+12</code>, AC coupled, ground clip on PRE <code>GND</code>, <strong>5 or 10 ms/div</strong>.</p>
+<ul>
+<li><strong>100 Hz</strong> (two bumps per mains cycle) → unplug, discharge, diode-check <strong>BR3</strong>, inspect <strong>C7/C8</strong>. Do not swap the LT1085 until the raw side is known.</li>
+<li><strong>50 Hz only</strong> on the heater rail → ground / heater-cathode. Use the clean-heater branch.</li>
+<li>Heater <strong>DC</strong> far from 12.6 V → stop and record it. Do not turn W202 until the ripple is understood.</li>
+</ul>
+<p><strong>Heater AC ≈ 0, both OUT jacks still volts of AC, still no DC.</strong> Scope one OUT centre, ground on that OUT sleeve, <strong>5 ms/div</strong>. Then the same probe on the <code>IN-L</code> and <code>IN-R</code> screws, pot still at minimum.</p>
+<ul>
+<li><strong>50 Hz</strong>, IN screws quiet, OUT loud → after the pot: <strong>V3</strong> or the output wiring.</li>
+<li><strong>50 Hz on the IN screws too</strong> → common audio reference. Then one change and repeat section 5: confirm no extra chassis bond, then rotate the trafo <strong>90°</strong>, then increase PSU-to-PRE spacing. The 10 Ω sleeve experiment (Method A, <a href="BUILD.html">BUILD.md</a> §5.3) waits until those three are logged.</li>
+<li>Fast fuzz → <strong>20–50 µs/div</strong>. If it is oscillation, speakers stay off.</li>
+</ul>
+<p><strong>DC or AC on one channel only</strong> → that channel’s output capacitor, its ground resistor, or its half of V1/V2. Do not start there while both channels match.</p>
+<p><strong>Sleeve-to-GND was open</strong> → rewire that sleeve to <code>OUT GND</code> only, repeat section 3, no extra chassis screw.</p>
+<h2>Bring back</h2>
+<table>
+<thead>
+<tr>
+<th>Heater DC</th>
+<th>Heater AC</th>
+<th>OUT L DC</th>
+<th>OUT L AC</th>
+<th>OUT R DC</th>
+<th>OUT R AC</th>
+<th>Scope (50 Hz / 100 Hz / fuzz)</th>
+<th>IN screws quiet?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<hr>
+<p><a href="BUILD.html">← BUILD.md</a> · <a href="gg-scope-test.html">gg-scope-test.md</a></p>
+
+  </main>
+  <footer class="foot">
+    <p>Published documentation: <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/">https://angelacoustics.github.io/gzlozone-gg-preamp/</a></p>
+    <p>GZLOZONE GG Preamp — Rozenblit grounded-grid line stage + PSU. ±200 V is lethal — work safely.</p>
+  </footer>
+</body>
+</html>

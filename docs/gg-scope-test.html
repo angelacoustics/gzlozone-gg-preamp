@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GG-PRE — optional scope + tone generator check</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">GZLOZONE GG Preamp</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="BUILD.html">Build guide</a>
+      <a href="marantz-7-vs-gg-reference.html">Star ground</a>
+    </nav>
+  </header>
+  <main class="doc">
+<p><a href="BUILD.html">← BUILD.md</a> · <a href="index.html">Project home</a></p>
+<h1>GG-PRE — optional scope + tone generator check</h1>
+<p><strong>Hardware:</strong> Zero Zone <strong>GG-PRE</strong> + <strong>GG-PSU</strong>, 3× <strong>12AU7</strong>, Alps pot, RCA I/O, Method B star (<code>IN_GND</code> → ★).</p>
+<p><strong>Gear (this build):</strong> <strong>JDS6600</strong> signal generator + <strong>FNIRSI-1014D</strong> oscilloscope, two <strong>×10</strong> probes.</p>
+<p><strong>Use when:</strong> <a href="BUILD.html#52a-optional--scope--tone-generator">BUILD.md §5.2a</a> — after the idle-hum pass in <a href="gg-idle-hum.html">gg-idle-hum.md</a>. That pass is <strong>done (2026-12-09)</strong> on the reference build: both outputs <strong>2 mV AC / 1 mV DC</strong> with inputs shorted. <strong>Not</strong> a generic 4S mu-follower workbook (different circuit and gain targets).</p>
+<p><strong>Safety:</strong> <strong>±200 V</strong> inside the chassis. For this test probe only <strong>RCA jacks</strong>, <strong>IN/OUT screw terminals</strong>, or <strong>unloaded</strong> line out. <strong>Do not</strong> probe tube pins, anodes, or PSU HV on a ×1 probe. Discharge PSU caps before any internal work.</p>
+<p><strong>Before scope work:</strong> If <strong>+200 V</strong> sags with tubes in, fix the PSU first (<a href="gg-psu-troubleshooting.html">gg-psu-troubleshooting.md</a>). <strong>Do not</strong> add resistors to the GG-PRE board (no “clip-lead Ra” mods — the mu-follower SRPP wiring is correct).</p>
+<p><strong>Prerequisite rails (tubes in):</strong> <strong>+200</strong> and <strong>−200</strong> each <strong>~200 V</strong> at PRE; filament <strong>~12.6 V</strong>.</p>
+<hr>
+<h2>Signal path (this kit)</h2>
+<pre><code>JDS6600 ──► RCA IN (L or R) ──► Alps pot ──► IN-L / IN-R ──► GG-PRE ──► OUT-L / OUT-R ──► RCA OUT ──► scope
+                    └── sleeves + pot ground ──► IN GND ──► one strap ──► ★ chassis star
+</code></pre>
+<p>Scope <strong>ground clips</strong> go to <strong>audio return</strong> at the <strong>output</strong> (RCA sleeve / <code>OUT GND</code> terminal) or the same ground node as the generator return — <strong>not</strong> a random PE bolt unless that is your audio star reference.</p>
+<hr>
+<h2>Phase A — Generator sanity (unpowered preamp)</h2>
+<p>Prove the JDS6600 and scope before the amp is on.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>JDS6600</td>
+<td>CH1 <strong>ON</strong>, <strong>sine</strong>, <strong>1.000 kHz</strong>; start amplitude low (~<strong>0.10–0.20 V</strong> display — confirm <strong>mV pp</strong> on scope)</td>
+</tr>
+<tr>
+<td>FNIRSI</td>
+<td><strong>RUN</strong> (not STOP/waiting)</td>
+</tr>
+<tr>
+<td>Timebase</td>
+<td><strong>500 µs/div</strong> or <strong>1 ms/div</strong> (for 1 kHz — not 50 µs/div)</td>
+</tr>
+<tr>
+<td>CH1</td>
+<td><strong>1X</strong> probe + <strong>1X</strong> scope, <strong>AC</strong>, <strong>trigger Auto</strong> on CH1</td>
+</tr>
+<tr>
+<td>Wiring</td>
+<td>Gen <strong>BNC shell</strong> → probe <strong>ground clip</strong>; center → probe tip</td>
+</tr>
+</tbody></table>
+<ul>
+<li><input disabled="" type="checkbox"> Clean <strong>1 kHz</strong> sine visible on scope with <strong>gen only</strong> (preamp off).</li>
+</ul>
+<hr>
+<h2>Phase B — Rule-outs (preamp on, tubes warm)</h2>
+<p>Prerequisites: star bond fitted, <a href="gg-idle-hum.html">gg-idle-hum.md</a> meter pass done, <strong>no power amplifier</strong> on output (scope = high-Z load only). <strong>Variac not required</strong> after successful bring-up; normal mains/DPST is fine. There is <strong>no</strong> 2026-11-14 quiet-idle baseline.</p>
+<h3>B.1 Probe / scope attenuation (most common “fake low gain”)</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>CH1</th>
+<th>CH2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Probe switch</td>
+<td>×1 / ×10</td>
+<td>×1 / ×10</td>
+</tr>
+<tr>
+<td>Scope channel atten</td>
+<td>×1 / ×10</td>
+<td>×1 / ×10</td>
+</tr>
+<tr>
+<td><strong>Probe matches scope?</strong></td>
+<td>[ ] Yes</td>
+<td>[ ] Yes</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>×10 probe + scope on ×1</strong> → trace <strong>10× too small</strong> (looks like no gain).</li>
+<li><strong>×1 probe + scope on ×10</strong> → trace <strong>10× too large</strong>.</li>
+</ul>
+<p>For <strong>in-circuit</strong> measurements at RCA IN and OUT use <strong>×10 probe + ×10 scope</strong> on <strong>both</strong> channels unless you are deliberately on ×1 for a low-level check.</p>
+<ul>
+<li><input disabled="" type="checkbox"> Both probes compensated on scope cal output</li>
+<li><input disabled="" type="checkbox"> <strong>AC coupling</strong> on scope channels for signal at RCA (DC offset <strong>U</strong> on OUT until settled)</li>
+</ul>
+<h3>B.2 Levels and controls</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Generator <strong>50–150 mV pp</strong> at <strong>RCA IN</strong> to start (raise only if output is clean and small)</li>
+<li><input disabled="" type="checkbox"> Alps pot <strong>~9 o’clock</strong>, increase slowly</li>
+<li><input disabled="" type="checkbox"> Drive <strong>one channel at a time</strong> (L or R); confirm cable goes to matching <strong>IN</strong> jack</li>
+<li><input disabled="" type="checkbox"> Record generator level used: __________ <strong>mV pp</strong></li>
+</ul>
+<h3>B.3 Grounding</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Scope ground clip on <strong>OUT sleeve</strong> / <strong><code>OUT_GND</code></strong> / same audio bus as gen return</li>
+<li><input disabled="" type="checkbox"> Avoid second chassis paths (e.g. PC USB + audio ground loops) on first pass</li>
+</ul>
+<h3>B.4 Idle output</h3>
+<p>Do <strong><a href="gg-idle-hum.html">gg-idle-hum.md</a></strong> first. Volume fully down is <strong>not</strong> a shorted input. The pass/fail reading is star on, <strong>both IN centres tied to their own sleeves</strong>, then heater DC/AC and OUT DC/AC. Scope only on the branch that sheet names (100 Hz on <code>+12</code>, or 50 Hz / fuzz on OUT vs the <code>IN-L</code> / <code>IN-R</code> screws).</p>
+<p><strong>Rough DMM vs scope:</strong> <strong>2.9 V RMS</strong> sine ≈ <strong>~8 Vpp</strong> (not “2.9 Vpp”). A <strong>2 Vpp</strong> trace on scope is <strong>~0.7 V RMS</strong> — much smaller than <strong>2.9 V RMS</strong> on the meter.</p>
+<table>
+<thead>
+<tr>
+<th>Idle check</th>
+<th>Pass?</th>
+<th>OUT L (AC)</th>
+<th>OUT R (AC)</th>
+<th>Scope @ OUT (describe / Vpp @ 50 Hz?)</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B.4</td>
+<td>[ ]</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>Phase B conclusion:</strong> ______________________________________________________</p>
+<hr>
+<h2>Phase C — Stereo pass (fill in)</h2>
+<p><strong>Conditions:</strong> <strong>1 kHz</strong> sine, generator level per <strong>B.2</strong>, pot as noted, power amp <strong>disconnected</strong>. Match the probe switch to the scope menu on both channels. The <strong>2026-12-09</strong> photos are <strong>1:1</strong> on the scope and the volts match a <strong>×1</strong> probe. Leave them on <strong>1:1</strong>. A ×10 menu with a ×1 probe would show the output about ten times too large.</p>
+<p><strong>Gain measurement (important):</strong> The Alps pot sits <strong>before</strong> the board inputs. Measuring <strong>RCA IN</strong> vs <strong>OUT</strong> includes the pot. For <strong>amp gain</strong>, put the yellow probe on the <strong><code>IN-R</code> / <code>IN-L</code> screw</strong> (wiper, after the pot) and the cyan probe on that channel’s <strong>output jack</strong>. Expect about <strong>3–5×</strong>. The 2026-12-09 division count was about <strong>4×</strong>.</p>
+<h3>What to do, one channel at a time</h3>
+<p>Power amp disconnected. Shorting plugs out. Star lug on. Generator <strong>CH2 off</strong>. <strong>CH1</strong> sine, <strong>1.000 kHz</strong>, <strong>1 V</strong> (the level in the photos; the output was a clean sine, so do not raise it). Scope both channels <strong>1:1</strong>, <strong>AC</strong>, <strong>1 V/div</strong>, <strong>500 µs/div</strong>. Probe switches on <strong>×1</strong>. Yellow is the input probe. Cyan is the output probe.</p>
+<p>The top green block on the board, component side, power connector on the right, reads left to right <strong><code>IN-R</code></strong>, <strong><code>GND</code></strong>, <strong><code>IN-L</code></strong>. <code>IN-L</code> is the right-hand screw. The bottom block reads <strong><code>OUT-R</code></strong>, <strong><code>GND</code></strong>, <strong><code>OUT-L</code></strong>.</p>
+<p><strong>Left channel</strong></p>
+<ol>
+<li>Plug the generator into the <strong>left input jack</strong> only.</li>
+<li>Cyan tip on the <strong>centre pin</strong> of the <strong>left output jack</strong>. Cyan ground clip on the <strong>outer ring of that same jack</strong>. Leave cyan there.</li>
+<li>Yellow tip on the <strong>centre pin</strong> of the <strong>left input jack</strong>. Yellow ground clip on the <strong>outer ring of that same jack</strong>. Count divisions. This number includes the volume pot.</li>
+<li>Move only the yellow <strong>tip</strong> to the <strong><code>IN-L</code> screw</strong>. Move the yellow <strong>ground clip</strong> to the middle <strong><code>GND</code> screw</strong> of that same block. Count divisions again. Cyan divisions ÷ yellow divisions is the tube gain. About <strong>4×</strong> matches the last photos. About <strong>3–5×</strong> is the expected range.</li>
+</ol>
+<p><strong>Right channel</strong></p>
+<ol start="5">
+<li>Move the generator to the <strong>right input jack</strong>.</li>
+<li>Move cyan to the <strong>right output jack</strong>, tip on the centre pin, clip on that jack’s outer ring.</li>
+<li>Yellow tip on the <strong>right input</strong> centre, clip on that jack’s ring. Count divisions.</li>
+<li>Move the yellow tip to the <strong><code>IN-R</code> screw</strong> (left-hand screw of the top block). Ground clip stays on the middle <strong><code>GND</code> screw</strong>. Count again.</li>
+</ol>
+<p><strong>Label check</strong></p>
+<ol start="9">
+<li>Leave the probes on one output. Swap the generator between the two input jacks. The output that moves should be the jack you think it is.</li>
+</ol>
+<p>Write the four division counts (input jack and <code>IN</code> screw, for left and for right). A small number at the input jack with the volume down is the pot. The screw-to-output count is the one that matters.</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Vin (mV pp) @ point</th>
+<th>Vout @ OUT (mV pp)</th>
+<th>Vin probe location</th>
+<th>Scope V/div IN</th>
+<th>Scope V/div OUT</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>L</strong></td>
+<td></td>
+<td></td>
+<td><code>IN-L</code> screw</td>
+<td></td>
+<td></td>
+<td>Not separated on 2026-12-09</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td></td>
+<td></td>
+<td><code>IN-R</code> screw</td>
+<td></td>
+<td></td>
+<td>Not separated on 2026-12-09</td>
+</tr>
+<tr>
+<td><strong>Unlabeled</strong></td>
+<td><strong>1330–1590</strong></td>
+<td><strong>4240–4300</strong></td>
+<td>Yellow, called IN. Not confirmed as the <code>IN</code> screw versus the RCA centre</td>
+<td><strong>1 V/div, menu 1:1</strong></td>
+<td><strong>1 V/div, menu 1:1</strong></td>
+<td><strong>2026-12-09.</strong> Ratio <strong>2.7×</strong> then <strong>3.2×</strong>. Cyan OUT clean <strong>1 kHz</strong>. Yellow lumpy. Generator CH1 <strong>1 V</strong> at <strong>1 kHz</strong>; CH2 was <strong>on</strong> at <strong>10 kHz / 5 V</strong></td>
+</tr>
+</tbody></table>
+<p>Optional: <strong>Av ≈ Vout / Vin</strong> (no fixed GG target — grounded-grid <strong>12AU7</strong> kit; sanity = clean sine, roughly similar L/R at same pot).</p>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> <strong>OUT</strong> shows <strong>1 kHz sine</strong> (not flat / rail) <em>(2026-12-09, cyan, both shots)</em></li>
+<li><input checked="" disabled="" type="checkbox"> No gross clipping at this level <em>(cyan sine clean, ~4.3 Vpp)</em></li>
+<li><input disabled="" type="checkbox"> Swap <strong>L/R</strong> cables at input — output follows correct channel (labels OK)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Cross-check</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inputs shorted (centre to sleeve) and pot min</td>
+<td>Quiet output — <a href="gg-idle-hum.html">gg-idle-hum.md</a>, not the withdrawn 2026-11-14 “no hum” note</td>
+</tr>
+<tr>
+<td>Unloaded scope only</td>
+<td>Stable reading (no motorboating)</td>
+</tr>
+</tbody></table>
+<p><strong>Phase C pass?</strong> [ ] Yes [x] No — date: <strong>2026-12-09</strong>. Output sine is good and the ratio is about <strong>3×</strong>, but L and R were not logged apart, the yellow trace is lumpy, and the <code>IN</code> screw was not measured separately from the RCA centre. Probe menus stay <strong>1:1</strong> to match a <strong>×1</strong> probe. Do not switch this setup to ×10 or the volts become ten times too small.</p>
+<hr>
+<h2>Phase D — If something fails</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Try first</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OUT smaller than RCA IN</td>
+<td>Normal at low pot — measure <strong>after pot</strong> (<code>IN-L/R</code> screw) vs OUT (<strong>Phase C</strong>)</td>
+</tr>
+<tr>
+<td><strong>+200 V</strong> low with tubes in</td>
+<td><a href="gg-psu-troubleshooting.html">gg-psu-troubleshooting.md</a> — PSU pair A load test, not PRE mods</td>
+</tr>
+<tr>
+<td>Flat OUT, IN has sine</td>
+<td>L/R wiring, pot wipers → <strong>IN-L/R</strong>, RCA centres vs sleeves</td>
+</tr>
+<tr>
+<td>OUT tiny vs IN</td>
+<td>Probe atten mismatch (<strong>B.1</strong>)</td>
+</tr>
+<tr>
+<td>Clipped / fuzzy sine</td>
+<td>Lower gen or pot; check <strong>&lt; 200 mV pp</strong> in</td>
+</tr>
+<tr>
+<td>Hum returns with gen connected</td>
+<td>One ground reference; see <a href="BUILD.html#53-hum-debug-if-needed">BUILD.md §5.3</a></td>
+</tr>
+<tr>
+<td><strong>~V AC on OUT, pot min, gen off</strong></td>
+<td><strong><a href="gg-idle-hum.html">gg-idle-hum.md</a></strong> — short the inputs for real; heater rail before blaming one channel</td>
+</tr>
+<tr>
+<td>Only one channel</td>
+<td>Tube V1 vs V2, channel RCA, pot gang</td>
+</tr>
+</tbody></table>
+<p>Do <strong>not</strong> open the preamp live on HV nodes for a first signal check.</p>
+<hr>
+<h2>Log</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Result</th>
+<th>Vin/Vout notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-11-24</td>
+<td><strong>Not stage gain</strong></td>
+<td><strong>RCA IN → RCA OUT</strong> only, pot fully clockwise, scope menus <strong>1:1</strong>. <strong>~0.95–1.1 Vpp</strong> yellow IN, <strong>~2.1–2.3 Vpp</strong> cyan OUT → <strong>~2×</strong>. Input trace distorted. This row is <strong>not</strong> the <code>IN-L</code> / <code>IN-R</code> screw gain. Superseded by the <strong>2026-12-09</strong> photos (~<strong>3×</strong>, same 1:1 setup).</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td><strong>Idle fault</strong> — B.4 pending</td>
+<td><strong>Nothing</strong> on preamp (no amp, no gen). DMM <strong>AC</strong> on <strong>OUT</strong> sleeves: <strong>L 2.9 V</strong>, <strong>R 2.8 V</strong>; <strong>no DC</strong>. Unloaded → fault is <strong>in preamp</strong>, not interconnect loop. Scope run earlier same day was <strong>driven</strong> (gen on, pot <strong>full</strong>) — <strong>not</strong> an idle test. <strong>Next:</strong> B.4 scope @ <strong>5 ms/div</strong>, inputs shorted, pot <strong>min</strong>; compare <strong><code>IN-L/R</code> screw</strong> vs OUT.</td>
+</tr>
+<tr>
+<td>2026-11-25</td>
+<td>Star A/B (informal)</td>
+<td><strong><code>IN_GND</code>→★ disconnected:</strong> OUT <strong>~1.4 V AC</strong> (vs <strong>~2.9 V</strong> with strap). <strong>Vol min</strong>, <strong>IN open</strong>. Not a retest.</td>
+</tr>
+<tr>
+<td>2026-12-07</td>
+<td>Idle procedure</td>
+<td><a href="gg-idle-hum.html">gg-idle-hum.md</a>. 2026-11-14 “no hum” withdrawn. Inputs never shorted. Hum always present when powered.</td>
+</tr>
+<tr>
+<td>2026-12-09</td>
+<td><strong>Scope, not signed off</strong></td>
+<td>Photos in <a href="./pcb-photos/build/scope-2026-12-09/">pcb-photos/build/scope-2026-12-09/</a>. <strong>JDS6600 CH1</strong> sine <strong>1.000 kHz</strong>, amplitude <strong>1.000 V</strong>, offset 0. <strong>CH2 also ON:</strong> sine <strong>10 kHz</strong>, <strong>5.000 V</strong> — turn CH2 <strong>off</strong> before the next pass. <strong>FNIRSI</strong> both channels <strong>1:1</strong>, <strong>AC</strong>, <strong>1 V/div</strong>, <strong>500 µs/div</strong>. Same probe labels as 2026-11-24: <strong>yellow = IN</strong>, <strong>cyan = OUT</strong>. Shot A: yellow <strong>1.59 Vpp</strong> at <strong>1.07 kHz</strong> (lumpy), cyan <strong>4.24 Vpp</strong> at <strong>1.00 kHz</strong> (clean) → ratio <strong>2.7×</strong>. Shot B: yellow <strong>1.33 Vpp</strong> at <strong>1.00 kHz</strong> (still lumpy), cyan <strong>4.30 Vpp</strong> at <strong>1.00 kHz</strong> → ratio <strong>3.2×</strong>. Averages near 0 (<strong>−40 mV</strong> / <strong>−20 mV</strong>) because the channels are AC coupled.</td>
+</tr>
+</tbody></table>
+<h3>2026-12-09 reading</h3>
+<p><img src="./pcb-photos/build/scope-2026-12-09/fnirsi-shot-a.jpg" alt="FNIRSI shot A"></p>
+<p><img src="./pcb-photos/build/scope-2026-12-09/fnirsi-shot-b.jpg" alt="FNIRSI shot B"></p>
+<p><img src="./pcb-photos/build/scope-2026-12-09/jds6600.jpg" alt="JDS6600"></p>
+<ul>
+<li>The <strong>output is a clean 1 kHz sine</strong>, about <strong>4.3 Vpp</strong> on screen, not clipped. That is a healthy line-level swing. It is not the old idle-hum fault.</li>
+<li>Both channels are <strong>1 V/div</strong>. Counting the sine itself, yellow is about <strong>1 division</strong> and cyan about <strong>4 divisions</strong>, so the gain is about <strong>4×</strong>. That is inside the <strong>3–5×</strong> range. The scope’s own peak-to-peak buttons read <strong>1.33–1.59 V</strong> and <strong>4.24–4.30 V</strong> (about <strong>3×</strong>) because the yellow lumps make the peak-to-peak taller than the clean part of the wave. The <strong>2026-11-24 ~2×</strong> figure was this same setup with a dirtier input trace. It was not a separate low-gain failure.</li>
+<li>The <strong>yellow trace is not a fair Vin.</strong> One shot counted <strong>1.07 kHz</strong> and both shots show a lumpy shape. The ratio moves from 2.7× to 3.2× because yellow’s Vpp moved, not because the output changed (<strong>4.24</strong> then <strong>4.30 Vpp</strong>). Clip the yellow ground lead to the same sleeve as the probe tip before calling the gain short.</li>
+<li>On-screen volts are the same order as the generator’s <strong>1.000 V</strong>. A ×10 probe with the scope left on <strong>1:1</strong> would have shown about <strong>0.1 V</strong>. These traces are not that error. The menus are <strong>1:1</strong>, so the probe switches need to be on <strong>×1</strong> to match. Do not multiply these Vpp numbers by 10.</li>
+<li><strong>Generator CH2 is on</strong> at <strong>10 kHz, 5 V</strong>. It is not the sine on the scope, but it should be <strong>off</strong> so only the 1 kHz channel can reach a cable.</li>
+<li>Channel L versus R was not labeled on these shots. One more pass per channel, CH2 off, yellow ground clip fixed, still with the power amp disconnected.</li>
+<li><strong>DMM, same session:</strong> outputs <strong>no DC</strong>, and <strong>1.4 V AC</strong> with the test signal connected. A <strong>4 Vpp</strong> sine is <strong>1.4 V RMS</strong> (4 ÷ 2.828 ≈ 1.4). The meter and the cyan trace are the same 1 kHz tone, not the idle hum (that was <strong>2 mV</strong> with the inputs shorted).</li>
+</ul>
+<p>After pass, record in <a href="BUILD.html#54-record-final-settings">BUILD.md §5.4</a> and <a href="BUILD.html#11-build-log-fill-in-as-you-go">BUILD.md §11</a>.</p>
+<hr>
+<p><a href="BUILD.html">← BUILD.md</a> · <a href="gg-pre/index.html">GG-PRE</a></p>
+
+  </main>
+  <footer class="foot">
+    <p>Published documentation: <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/">https://angelacoustics.github.io/gzlozone-gg-preamp/</a></p>
+    <p>GZLOZONE GG Preamp — Rozenblit grounded-grid line stage + PSU. ±200 V is lethal — work safely.</p>
+  </footer>
+</body>
+</html>

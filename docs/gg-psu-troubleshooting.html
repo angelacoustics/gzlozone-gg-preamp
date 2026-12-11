@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GG-PSU — +200 V sag under load (pair A)</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">GZLOZONE GG Preamp</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="BUILD.html">Build guide</a>
+      <a href="marantz-7-vs-gg-reference.html">Star ground</a>
+    </nav>
+  </header>
+  <main class="doc">
+<p><a href="BUILD.html">← BUILD.md</a> · <a href="gg-psu-schematic.html">gg-psu-schematic.md</a></p>
+<h1>GG-PSU — +200 V sag under load (pair A)</h1>
+<p><strong>Symptom:</strong> With GG-PRE connected and tubes in, <strong>+200 V</strong> collapses (~46–120 V) while <strong>−200 V</strong> and <strong>+12 V</strong> stay OK. PSU alone reads ±202 V on a high-Z DMM <strong>with no load</strong> — that does <strong>not</strong> prove current capability.</p>
+<p><strong>Prime suspect:</strong> <strong>Pair A</strong> (VDC-OUT screws <strong>1–2</strong>), pass device <strong>Q1 (2SK2700)</strong> and associates <strong>BR1</strong>, <strong>C1 (100 µF/400 V)</strong>, <strong>R3/R4</strong>, zener <strong>CR1</strong> (left) / twin (right). Reported <strong>probe slip onto upper heatsink</strong> while discharging screws <strong>1–2</strong> (hard tick) — consistent with damaged pass MOSFET.</p>
+<p><strong>GG-PRE:</strong> Continuity proves board is <strong>not</strong> a dead short. Cold netlist matches <strong>SRPP / mu-follower</strong> (V1/V2 → V3). <strong>Do not</strong> add clip-lead resistors to the preamp (cancelled false “missing Ra” diagnosis).</p>
+<p><strong>Safety:</strong> Up to <strong>400 V</strong> stored in 400 V caps. Discharge to <strong>&lt;5 V</strong> before cold checks. <strong>One hand</strong> when live. PRE disconnected for PSU tests unless noted.</p>
+<hr>
+<h2>VDC-OUT screw numbering (<strong>C</strong>)</h2>
+<p>Top → bottom silk: <strong><code>+</code> <code>−</code> <code>+</code> <code>−</code></strong> = screws <strong>1–4</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Screw</th>
+<th>Silk</th>
+<th>Strapped role</th>
+<th>→ GG-PRE</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1</strong></td>
+<td>+</td>
+<td><strong>+200 V</strong> vs GND</td>
+<td><code>+200V</code></td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>−</td>
+<td><strong>GND</strong> midpoint</td>
+<td><code>GND</code></td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>+</td>
+<td><strong>GND</strong> midpoint</td>
+<td><code>GND</code></td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>−</td>
+<td><strong>−200 V</strong> vs GND</td>
+<td><code>−200V</code></td>
+</tr>
+</tbody></table>
+<p>DMM <strong>−</strong> on screw <strong>2</strong> or <strong>3</strong> (jumper fitted), <strong>+</strong> on screw <strong>1</strong> or <strong>4</strong> for rail volts.</p>
+<p>Channel map on PCB: <strong>Q1</strong> / upper heatsink ≈ pair <strong>A</strong> (screws <strong>1–2</strong>); <strong>Q2</strong> / lower heatsink ≈ pair <strong>B</strong> (screws <strong>3–4</strong>). Bulk caps: <strong>C1</strong> (pair A), <strong>C2</strong> (pair B) — confirm polarity on your unit.</p>
+<hr>
+<h2>Step 0 — Cold check (power off, discharged, PRE unplugged)</h2>
+<p>Compare <strong>damaged channel (A / Q1)</strong> vs <strong>twin (B / Q2)</strong>. Any <strong>clear mismatch</strong> flags the weaker part.</p>
+<h3>0A — Heatsink net (which channel was touched)</h3>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Upper heatsink (Q1) → screw <strong>1</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Upper heatsink → screw <strong>2</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Upper heatsink → <strong>C1</strong> <code>+</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Lower heatsink (Q2) → screw <strong>4</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Lower heatsink → <strong>C2</strong> <code>+</code></td>
+<td></td>
+</tr>
+</tbody></table>
+<h3>0B — 2SK2700 Q1 vs Q2 (in-circuit; pinout G-D-S, face print, legs down — verify datasheet)</h3>
+<table>
+<thead>
+<tr>
+<th>Legs</th>
+<th>Q1 (pair A)</th>
+<th>Q2 (pair B)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G–S, red on G</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>G–S, red on S</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>G–D, both ways</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>D–S, both ways</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>Fail signature:</strong> Q1 <strong>G–S</strong> low Ω vs Q2 high → replace <strong>Q1</strong>.</p>
+<h3>0C — Zener reference</h3>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Diode mode (both ways) — channel A</th>
+<th>channel B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>CR1</strong> (left D-V) / twin (right)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h3>0D — Resistors</h3>
+<table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>A side</th>
+<th>B side</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>R3</strong> / <strong>R5</strong> (220 Ω)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>R4</strong> / <strong>R6</strong> (47 kΩ)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h3>0E — Bridges (HV-IN unplug if possible)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>BR1 (4 diodes)</th>
+<th>BR2 (4 diodes)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Diode 1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Diode 2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Diode 3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Diode 4</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h3>0F — Bulk caps</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>C1 + to −</th>
+<th>C2 + to −</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ω</td>
+<td>not shorted</td>
+<td>not shorted</td>
+</tr>
+</tbody></table>
+<p><strong>Step 0 conclusion:</strong> _____________________________________________</p>
+<hr>
+<h2>Step 1 — Load test (PSU only, strap 2↔3↔HR-X <code>−</code> fitted)</h2>
+<p>Load: <strong>~47 kΩ · ≥2 W</strong> (e.g. two <strong>100 kΩ 1 W</strong> in parallel ≈ <strong>4.3 mA</strong>, <strong>0.85 W</strong> on +200). Use insulated clip leads; power on after clips are secure.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Load between</th>
+<th>Measure (DMM − on GND)</th>
+<th>Healthy</th>
+<th>Measured</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A</strong></td>
+<td>Screw <strong>1</strong> → GND</td>
+<td>Screw <strong>1</strong> vs GND</td>
+<td><strong>~200 V</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>GND → screw <strong>4</strong></td>
+<td>Screw <strong>4</strong> vs GND</td>
+<td><strong>~−200 V</strong></td>
+<td></td>
+</tr>
+</tbody></table>
+<ul>
+<li>Only <strong>A</strong> sags → <strong>pair A</strong> fault confirmed (matches preamp +200 collapse).</li>
+<li>Only <strong>B</strong> sags → pair B fault (unlikely vs symptoms).</li>
+<li>Both sag → trafo / mains / both channels.</li>
+</ul>
+<p><strong>Step 1 conclusion:</strong> _____________________________________________</p>
+<hr>
+<h2>Step 2 — Localize pair A (same load as step 1A if A failed)</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Pair A (C1 / Q1)</th>
+<th>Pair B (C2 / Q2)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DC V across bulk cap (<strong>raw</strong>)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>AC V ripple across bulk cap</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>AC V on HV-IN pins (same winding class)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Q <strong>gate</strong> vs GND (live, careful)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Q <strong>source</strong> vs GND</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Heatsink temp (touch after 1 min)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Interpretation</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Low raw + high ripple on A</td>
+<td><strong>BR1</strong> or <strong>C1</strong></td>
+</tr>
+<tr>
+<td>Raw OK, output sags</td>
+<td><strong>Q1</strong>, <strong>R3/R4</strong>, zener</td>
+</tr>
+<tr>
+<td>Gate/source unlike Q2</td>
+<td>Same</td>
+</tr>
+</tbody></table>
+<p><strong>Step 2 conclusion:</strong> _____________________________________________</p>
+<hr>
+<h2>Step 3 — Repair and re-test</h2>
+<table>
+<thead>
+<tr>
+<th>Fault found</th>
+<th>Replacement (kit class)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pass device</td>
+<td><strong>2SK2700</strong> (TO-220SIS, same as Q2); <strong>Q1 as-built:</strong> <strong>STP3NK90ZFP</strong> <strong>2026-11-24</strong> (900 V N-ch, G–D–S, insulated tab OK on heatsink)</td>
+</tr>
+<tr>
+<td>HV bridge</td>
+<td><strong>KBP307</strong></td>
+</tr>
+<tr>
+<td>Bulk</td>
+<td><strong>100 µF / 400 V</strong> electrolytic</td>
+</tr>
+<tr>
+<td>Axial boost</td>
+<td><strong>RR23</strong> class → <strong>FR207</strong> 2 A / 1 kV if open</td>
+</tr>
+<tr>
+<td>Zener</td>
+<td><strong>200 V · 5 W</strong> (e.g. 2CW200) per <a href="gg-psu-component-id.html">gg-psu-component-id.md</a></td>
+</tr>
+<tr>
+<td>Resistors</td>
+<td><strong>220 Ω</strong>, <strong>47 kΩ</strong> as marked</td>
+</tr>
+</tbody></table>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> Part replaced: <strong>Q1 → STP3NK90ZFP</strong> (was <strong>2SK2700 K2700 8S</strong>)</li>
+<li><input disabled="" type="checkbox"> Repeat <strong>Step 1</strong> A and B — both <strong>~200 V</strong> under <strong>~47 kΩ</strong> load (PRE unplugged) — <strong>not done</strong>; PRE with tubes <strong>+199 V</strong> <strong>2026-11-24</strong></li>
+<li><input disabled="" type="checkbox"> Repeat <strong>Step 0B</strong> if Q1 was replaced — G–S matches Q2 class — <strong>optional</strong> (Q2 still <strong>K2700</strong>)</li>
+</ul>
+<p><strong>Step 3 done:</strong> date <strong>2026-11-24</strong> (system re-test); Step <strong>1</strong> formal load log <strong>pending</strong></p>
+<hr>
+<h2>Step 4 — Only if Step 1 <strong>passed</strong> (PSU OK under load)</h2>
+<p>Preamp may be drawing excessive current.</p>
+<p>Power on, <strong>V1 only</strong>, V2/V3 out. Measure <strong>DC V</strong> across:</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Value</th>
+<th>Current (if R known)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>R5</strong> (30 kΩ, V1 plate A)</td>
+<td></td>
+<td>I ≈ V / 30 kΩ</td>
+</tr>
+<tr>
+<td>50 kΩ tail (V1 cathodes → −200)</td>
+<td></td>
+<td>I ≈ V / 50 kΩ</td>
+</tr>
+</tbody></table>
+<p><strong>Step 4 conclusion:</strong> _____________________________________________</p>
+<hr>
+<h2>Step 5 — System verify (PRE wired, all tubes)</h2>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>At PSU vs GND</th>
+<th>At PRE terminal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>+200</td>
+<td><strong>+198 V</strong> no load <strong>2026-11-24</strong></td>
+<td><strong>+199 V</strong> all tubes in <strong>2026-11-24</strong></td>
+</tr>
+<tr>
+<td>−200</td>
+<td><strong>−203 V</strong> no load <strong>2026-11-24</strong></td>
+<td><strong>−203 V</strong> all tubes in <strong>2026-11-24</strong></td>
+</tr>
+<tr>
+<td>+12</td>
+<td><strong>~12.6 V</strong> class (prior)</td>
+<td><strong>~12.6 V</strong> class (prior)</td>
+</tr>
+</tbody></table>
+<p><strong>Pass:</strong> each <strong>~200 V</strong> (±10 V), filament <strong>~12.6 V</strong>.</p>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> Pass date: <strong>2026-11-24</strong> (PRE terminal, tubes in during scope work)</li>
+</ul>
+<hr>
+<h2>Step 6 — Scope retest</h2>
+<p>Follow <a href="gg-scope-test.html">gg-scope-test.md</a> Phase <strong>B–C</strong>:</p>
+<ul>
+<li><strong>×10</strong> probe + <strong>×10</strong> scope on both channels.</li>
+<li>Measure gain <strong>after pot</strong> (<code>IN-R</code> / <code>IN-L</code> screw) vs <strong>RCA OUT</strong> — not RCA IN vs OUT (pot attenuates).</li>
+<li>Expect <strong>~3–5×</strong> (~12 dB), L ≈ R.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Vin (after pot)</th>
+<th>Vout</th>
+<th>Av</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-11-24</td>
+<td>RCA IN <strong>~1.0 Vpp</strong> (see scope log; not authoritative)</td>
+<td>OUT <strong>~2.2 Vpp</strong></td>
+<td><strong>~2×</strong> — remeasure at <strong><code>IN-L/R</code> screw</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Log snippet for BUILD §11</h2>
+<p>Copy when root cause is known:</p>
+<pre><code>| YYYY-MM-DD | 2 / 5 | +200 sags under PRE load; pair A load test → …; repaired …; rails OK; scope … |
+</code></pre>
+<hr>
+<p><a href="BUILD.html#28-psu--200-v-sag-troubleshooting">← BUILD.md §2.8</a> · <a href="gg-pre-amp-schematic.html">GG-PRE schematic §4</a></p>
+
+  </main>
+  <footer class="foot">
+    <p>Published documentation: <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/">https://angelacoustics.github.io/gzlozone-gg-preamp/</a></p>
+    <p>GZLOZONE GG Preamp — Rozenblit grounded-grid line stage + PSU. ±200 V is lethal — work safely.</p>
+  </footer>
+</body>
+</html>

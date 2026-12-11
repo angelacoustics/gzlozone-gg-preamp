@@ -12,7 +12,8 @@ Sources: [pcb-photos/psu/](./pcb-photos/psu/); user-confirmed **2026-11-09** (pa
 
 | Ref | Qty | Part | Role | Conf |
 |-----|-----|------|------|------|
-| **Q1, Q2** | 2 | **2SK2700** (marking **K2700**, suffix **8S** on your parts) | N-ch HV series pass, heatsinked | **C** |
+| **Q1** | 1 | **STP3NK90ZFP** (replaced **2SK2700** **2026-11-24**, pair A / upper heatsink) | N-ch HV series pass | **C** |
+| **Q2** | 1 | **2SK2700** (marking **K2700**, suffix **8S**) | N-ch HV series pass, heatsinked | **C** |
 | **U1** | 1 | **LT1085CT** (date/lot **241228**) | Adjustable filament / LV regulator | **C** |
 | **BR1, BR2** | 2 | **KBP307** | HV AC → DC (3 A, 1000 V class bridge) | **C** |
 | **BR3** | 1 | **KBP307** | Filament (or auxiliary) AC → DC | **C** qty / **I** role |

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Publish these docs on GitHub Pages</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">GZLOZONE GG Preamp</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="BUILD.html">Build guide</a>
+      <a href="marantz-7-vs-gg-reference.html">Star ground</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>Publish these docs on GitHub Pages</h1>
+<p><strong>GZLOZONE GG Preamp</strong> — Rozenblit grounded-grid (GG) line stage + matching PSU.</p>
+<p><strong>Live site (canonical for builders):</strong> <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/">https://angelacoustics.github.io/gzlozone-gg-preamp/</a></p>
+<p>The static site is generated into the <strong><code>docs/</code></strong> folder and deployed from branch <strong><code>main</code></strong>.</p>
+<p><strong>Source repo:</strong> <a href="https://github.com/angelacoustics/gzlozone-gg-preamp">https://github.com/angelacoustics/gzlozone-gg-preamp</a></p>
+<h2>2. Build the site locally (after doc edits)</h2>
+<pre><code class="language-powershell">npm install
+npm run build:pages
+</code></pre>
+<p>That refreshes <code>docs/</code> from the Markdown sources (BUILD.md, READMEs, photos, etc.). Then commit and push.</p>
+<h2>3. Turn on GitHub Pages</h2>
+<ol>
+<li>Open the repo → <strong>Settings</strong> → <strong>Pages</strong>.</li>
+<li>Under <strong>Build and deployment</strong>:<ul>
+<li>Source: <strong>Deploy from a branch</strong></li>
+<li>Branch: <strong><code>main</code></strong></li>
+<li>Folder: <strong><code>/docs</code></strong></li>
+</ul>
+</li>
+<li>Save. Wait 1–2 minutes.</li>
+</ol>
+<h2>4. Share the URL</h2>
+<p>Site URL (after Pages is enabled):</p>
+<p><code>https://angelacoustics.github.io/gzlozone-gg-preamp/</code></p>
+<p>Phone-friendly start pages:</p>
+<ul>
+<li>Home: <code>/</code></li>
+<li>Workshop guide: <code>/BUILD.html</code></li>
+<li>Star ground deep dive: <code>/marantz-7-vs-gg-reference.html</code></li>
+</ul>
+<h2>Notes</h2>
+<ul>
+<li>The site is <strong>public</strong>.</li>
+<li>After editing Markdown or photos, run <code>npm run build:pages</code>, then commit and push again.</li>
+<li>Hostnet / <code>indrisoftware.nl</code> is not involved.</li>
+</ul>
+
+  </main>
+  <footer class="foot">
+    <p>Published documentation: <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/">https://angelacoustics.github.io/gzlozone-gg-preamp/</a></p>
+    <p>GZLOZONE GG Preamp — Rozenblit grounded-grid line stage + PSU. ±200 V is lethal — work safely.</p>
+  </footer>
+</body>
+</html>

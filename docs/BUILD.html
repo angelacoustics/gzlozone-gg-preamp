@@ -20,6 +20,7 @@
   <main class="doc">
 <p><a href="index.html">← Project home</a></p>
 <h1>Zero Zone GG kit — step-by-step build guide</h1>
+<p><strong>Online copy:</strong> <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/BUILD.html">BUILD guide on GitHub Pages</a></p>
 <p><strong>GZLOZONE GG-PSU + GG-PRE AMP</strong> with <strong>R20-TS4803A</strong> transformer, <strong>IEC</strong> mains inlet, <strong>Alps</strong> volume control, and <strong>RCA</strong> I/O.</p>
 <p>This is the <strong>workshop document</strong>: follow phases in order, check boxes, fill in <strong>Measured</strong> columns. Schematics and BOM live in linked files — do not skip them when a step says <strong>measure first</strong>.</p>
 <table>
@@ -44,6 +45,10 @@
 <tr>
 <td><a href="marantz-7-vs-gg-reference.html#5-star-grounding-deep-dive">marantz-7-vs-gg-reference.md §5</a></td>
 <td>Star ground theory and kit practice</td>
+</tr>
+<tr>
+<td><a href="gg-scope-test.html">gg-scope-test.md</a></td>
+<td>Optional JDS6600 + FNIRSI signal check (Phase 5)</td>
 </tr>
 </tbody></table>
 <p><strong>Legend:</strong> <strong>C</strong> = confirmed in project docs · <strong>I</strong> = inferred · <strong>U</strong> = you must measure on your hardware.</p>
@@ -189,6 +194,7 @@
 <li><input disabled="" type="checkbox"> Variac or <strong>series lamp</strong> for first mains power-on <strong>I</strong> (recommended)</li>
 <li><input disabled="" type="checkbox"> Tube puller, labels for V1/V2/V3</li>
 <li><input disabled="" type="checkbox"> Headphones / amp at <strong>low level</strong> for Phase 5</li>
+<li><input disabled="" type="checkbox"> <strong>Buy:</strong> brass pin spanner for the <strong>3 notches</strong> on the knurled RCA rings. Prefer <strong><a href="https://www.hificollective.co.uk/accessories/rca-fitting-tool.html">CMC 805-TOOL</a></strong> (~£16, one pin, CMC-805 / WBT-0201, 0210, 0234, 0244). Same idea: <strong><a href="https://www.audiophonics.fr/en/connectors-accessories/mounting-tool-for-rca-inlet-3-points-p-10192.html">Audiophonics 3-point tool</a></strong> (three pins, 62 × 16 mm, discontinued) or <strong>WBT-0299</strong> (much more expensive). Until it arrives, printed stand-in <a href="./tools/rca-notch-wrench.stl">tools/rca-notch-wrench.stl</a> (knurl OD assumed <strong>15.2 mm</strong>). <em>(2026-12-09)</em></li>
 </ul>
 <h3>1.4 Bench layout</h3>
 <ul>
@@ -461,13 +467,13 @@ PSU GND ──── one wire ────► GG-PRE pin4 GND ═══ PCB pour
 </code></pre>
 <h3>3.5 Rules (checklist)</h3>
 <ul>
-<li><input disabled="" type="checkbox"> <strong>One</strong> circuit wire/strap to chassis star: <strong><code>IN_GND</code> → ★</strong></li>
-<li><input disabled="" type="checkbox"> <strong>One</strong> power ground wire: <strong>PSU GND → GG-PRE pin 4 (<code>GND</code>)</strong></li>
-<li><input disabled="" type="checkbox"> <strong>IN sleeves + pot ground → <code>IN_GND</code></strong> (not separate star radials)</li>
-<li><input disabled="" type="checkbox"> <strong>OUT sleeves → <code>OUT_GND</code> only</strong> (no second chassis bond at outputs)</li>
-<li><input disabled="" type="checkbox"> <strong>PE</strong> stays on its lug; no extra PE wire to the audio star</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>One</strong> circuit wire/strap to chassis star: <strong><code>IN_GND</code> → ★</strong> <em>(2026-11-14, Method B)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>One</strong> power ground wire: <strong>PSU GND → GG-PRE pin 4 (<code>GND</code>)</strong> <em>(2026-11-14)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>IN sleeves + pot ground → <code>IN_GND</code></strong> (not separate star radials) <em>(2026-11-14)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>OUT sleeves → <code>OUT_GND</code> only</strong> (no second chassis bond at outputs) <em>(2026-11-14)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>PE</strong> stays on its lug; no extra PE wire to the audio star</li>
 <li><input disabled="" type="checkbox"> Boards on <strong>insulating standoffs</strong> — no accidental PCB→chassis bonds via screws</li>
-<li><input disabled="" type="checkbox"> Do <strong>not</strong> add a separate PSU “GND to chassis” tab once the PRE strap is fitted</li>
+<li><input checked="" disabled="" type="checkbox"> Do <strong>not</strong> add a separate PSU “GND to chassis” tab once the PRE strap is fitted</li>
 </ul>
 <h3>3.6 Bench without metal chassis</h3>
 <ul>
@@ -847,9 +853,9 @@ IEC pin PE (earth) ────────────────────�
 </tbody></table>
 <h3>2.3 First energize</h3>
 <ul>
-<li><input disabled="" type="checkbox"> <strong>2.3.1</strong> Variac/lamp <strong>I</strong> or brief on/off.</li>
-<li><input disabled="" type="checkbox"> <strong>2.3.2</strong> Filament LED / indicator if present.</li>
-<li><input disabled="" type="checkbox"> <strong>2.3.3</strong> No smoke; MOSFET sinks warm only after minutes.</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>2.3.1</strong> Variac/lamp <strong>I</strong> or brief on/off. <em>(variac to 230 V, 2026-11-12)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>2.3.2</strong> Filament LED / indicator if present. <em>(blue LED on)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>2.3.3</strong> No smoke; MOSFET sinks warm only after minutes.</li>
 </ul>
 <h3>2.4 Filament rail (tubes still out of preamp)</h3>
 <ul>
@@ -866,68 +872,69 @@ IEC pin PE (earth) ────────────────────�
 <tbody><tr>
 <td>Filament DC out</td>
 <td>12.0–12.6 V <strong>I</strong></td>
-<td></td>
+<td><strong>12.6 V</strong> (2026-11-12, no load)</td>
 </tr>
 </tbody></table>
 <h3>2.5 High voltage ± strap (silk-accurate — easy to get wrong)</h3>
-<p><strong>Your board <strong>C</strong>:</strong> one <strong>4-screw</strong> block = two <strong>VDC-OUT</strong> pairs (<code>−</code> <code>+</code> <code>−</code> <code>+</code> top→bottom); filament <strong>HR-X</strong> (<code>−</code> <code>+</code>). Photo: <a href="./pcb-photos/psu/04-overview-vdc-out.jpg">04-overview-vdc-out.jpg</a>. Deep ref: <a href="gg-psu-schematic.html">gg-psu-schematic.md §2</a>.</p>
+<p><strong>Your board <strong>C</strong> (user-confirmed 2026-11-13):</strong> one <strong>4-screw</strong> block = two <strong>VDC-OUT</strong> pairs, silk <strong><code>+</code> <code>−</code> <code>+</code> <code>−</code></strong> top→bottom = <strong>screws 1–4</strong>. Pair A = <strong>1 (<code>+</code>) – 2 (<code>−</code>)</strong>, pair B = <strong>3 (<code>+</code>) – 4 (<code>−</code>)</strong>. Filament <strong>HR-X</strong> (<code>−</code> <code>+</code>). Photo: <a href="./pcb-photos/psu/04-overview-vdc-out.jpg">04-overview-vdc-out.jpg</a>. Deep ref: <a href="gg-psu-schematic.html">gg-psu-schematic.md §2</a>.</p>
 <p>Each VDC-OUT pair is a <strong>floating ~+200 V</strong> supply (<code>−</code> → <code>+</code>). For bipolar rails you <strong>series</strong> them around a <strong>midpoint = GND</strong>:</p>
 <ul>
-<li>Upper channel sits <strong>above</strong> ground → its <strong><code>+</code></strong> = <strong>+200 V</strong>, its <strong><code>−</code></strong> = <strong>GND</strong></li>
-<li>Lower channel sits <strong>below</strong> ground → its <strong><code>+</code></strong> = <strong>GND</strong>, its <strong><code>−</code></strong> = <strong>−200 V</strong></li>
-<li><strong>Do not</strong> wire “all minuses to ground.”</li>
+<li>Pair A sits <strong>above</strong> ground → screw <strong>1 (<code>+</code>)</strong> = <strong>+200 V</strong>, screw <strong>2 (<code>−</code>)</strong> = <strong>GND</strong></li>
+<li>Pair B sits <strong>below</strong> ground → screw <strong>3 (<code>+</code>)</strong> = <strong>GND</strong>, screw <strong>4 (<code>−</code>)</strong> = <strong>−200 V</strong></li>
+<li><strong>Do not</strong> wire “all minuses to ground” (never join <strong>2</strong> with <strong>4</strong>, or <strong>1</strong> with <strong>3</strong>).</li>
 </ul>
 <h4>Mapping table (PSU → GG-PRE) + meter checks</h4>
-<p>Join <strong>top <code>−</code></strong>, <strong>bottom <code>+</code></strong>, and <strong>HR-X <code>−</code></strong> at the PSU (short jumpers), then <strong>one</strong> wire to PRE <strong><code>GND</code></strong>.</p>
+<p>GG-PRE power terminal, top→bottom: <strong><code>−200V</code></strong> · <strong><code>+12</code></strong> · <strong><code>+200V</code></strong> · <strong><code>GND</code></strong> (<a href="#22-gg-pre-screw-terminals-c">§2.2</a>).</p>
+<p>Jumper <strong>screw 2 ↔ screw 3 ↔ HR-X <code>−</code></strong> at the PSU, then <strong>one</strong> wire from that node to PRE <strong><code>GND</code></strong>.</p>
 <table>
 <thead>
 <tr>
 <th>PSU screw (silk)</th>
 <th>→ GG-PRE pin</th>
-<th>Measure (DMM + on this node, − on <strong>GND</strong> midpoint)</th>
+<th>Measure (DMM + on this node, − on <strong>GND</strong> = screw 2/3)</th>
 <th>Expected</th>
 <th>Measured</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Top VDC-OUT <code>+</code></strong></td>
+<td><strong>1 (<code>+</code>)</strong></td>
 <td><strong><code>+200V</code></strong></td>
 <td>vs GND</td>
 <td><strong>~+200 V DC</strong></td>
-<td></td>
+<td><strong>~+202 V</strong> (2026-11-13)</td>
 </tr>
 <tr>
-<td><strong>Top VDC-OUT <code>−</code></strong></td>
+<td><strong>2 (<code>−</code>)</strong></td>
 <td><strong><code>GND</code></strong> (midpoint)</td>
 <td>—</td>
 <td>0 V ref</td>
-<td></td>
+<td><strong>0 V ref</strong></td>
 </tr>
 <tr>
-<td><strong>Bottom VDC-OUT <code>+</code></strong></td>
+<td><strong>3 (<code>+</code>)</strong></td>
 <td><strong><code>GND</code></strong> (same midpoint)</td>
-<td>Continuity to top <code>−</code> (power off)</td>
+<td>Continuity to screw 2 (power off)</td>
 <td><strong>~0 Ω</strong> after jumper</td>
-<td></td>
+<td><strong>0 Ω</strong></td>
 </tr>
 <tr>
-<td><strong>Bottom VDC-OUT <code>−</code></strong></td>
+<td><strong>4 (<code>−</code>)</strong></td>
 <td><strong><code>−200V</code></strong></td>
 <td>vs GND</td>
-<td><strong>~−200 V DC</strong></td>
-<td></td>
+<td><strong>~−200 V DC</strong> (negative reading)</td>
+<td><strong>~−203 V</strong> (2026-11-13)</td>
 </tr>
 <tr>
 <td><strong>HR-X <code>+</code></strong></td>
 <td><strong><code>+12</code></strong></td>
 <td>vs GND</td>
 <td><strong>~+12.0–12.6 V DC</strong></td>
-<td></td>
+<td><strong>~12.6 V</strong> (2026-11-13)</td>
 </tr>
 <tr>
 <td><strong>HR-X <code>−</code></strong></td>
 <td><strong><code>GND</code></strong> (same midpoint)</td>
-<td>Continuity to HV GND jumpers (power off)</td>
+<td>Continuity to screw 2/3 (power off)</td>
 <td><strong>~0 Ω</strong> after bond</td>
 <td></td>
 </tr>
@@ -941,42 +948,51 @@ IEC pin PE (earth) ────────────────────�
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Top <code>+</code></strong> vs <strong>bottom <code>−</code></strong> (across both rails)</td>
+<td><strong>1</strong> vs <strong>4</strong> (across both rails, after jumper)</td>
 <td><strong>~400 V DC</strong></td>
-<td></td>
+<td><strong>404.3 V</strong> (2026-11-13, strapped)</td>
 </tr>
 <tr>
-<td><strong>Top <code>+</code></strong> vs <strong>top <code>−</code></strong> (one channel alone, before or after strap)</td>
+<td><strong>1</strong> vs <strong>2</strong> (pair A alone)</td>
 <td><strong>~+200 V</strong></td>
-<td></td>
+<td><strong>202 V</strong> (2026-11-13)</td>
 </tr>
 <tr>
-<td><strong>Bottom <code>+</code></strong> vs <strong>bottom <code>−</code></strong> (other channel alone)</td>
+<td><strong>3</strong> vs <strong>4</strong> (pair B alone)</td>
 <td><strong>~+200 V</strong></td>
-<td></td>
+<td><strong>203 V</strong> (2026-11-13)</td>
 </tr>
 </tbody></table>
-<pre><code class="language-text">Top VDC-OUT + ──────────────────────────► PRE +200V
+<p>If <strong>1</strong> reads negative vs GND (and <strong>4</strong> positive), the silk is the other way round: keep the 2↔3 jumper, swap the two HV wires (<strong>1 → <code>−200V</code></strong>, <strong>4 → <code>+200V</code></strong>). If <strong>1</strong> vs <strong>4</strong> reads ~0 V, the jumper joins like terminals — stop.</p>
+<pre><code class="language-text">PSU 1 (+) ──────────────────────────────► PRE +200V
 
-Top VDC-OUT − ──┐
-Bottom VDC-OUT + ─┼── (join at PSU) ───► PRE GND   ← one wire only
-HR-X − ───────────┘
+PSU 2 (−) ──┐
+PSU 3 (+) ──┼── (join at PSU) ─────────► PRE GND   ← one wire only
+HR-X  −  ───┘
 
-Bottom VDC-OUT − ───────────────────────► PRE −200V
+PSU 4 (−) ──────────────────────────────► PRE −200V
 
-HR-X + ─────────────────────────────────► PRE +12
+HR-X  +  ───────────────────────────────► PRE +12
 </code></pre>
-<p><strong>You may swap</strong> which physical pair is the “+200” channel and which is the “−200” channel; the rule stays: <strong>one channel’s <code>−</code> and the other channel’s <code>+</code> form GND.</strong></p>
 <ul>
-<li><input disabled="" type="checkbox"> <strong>2.5.1</strong> Jumper top <code>−</code> ↔ bottom <code>+</code> ↔ HR-X <code>−</code>; mark that node as <strong>PSU GND</strong>.</li>
-<li><input disabled="" type="checkbox"> <strong>2.5.2</strong> Wire four leads to PRE: <strong>+200</strong>, <strong>−200</strong>, <strong>+12</strong>, <strong>GND</strong> (GND = the joined node only).</li>
-<li><input disabled="" type="checkbox"> <strong>2.5.3</strong> Fill <strong>Measured</strong> columns above (<strong>tubes out</strong> / PRE unwired for first HV check if preferred).</li>
-<li><input disabled="" type="checkbox"> <strong>2.5.4</strong> Confirm <strong>no</strong> wire from bottom <code>−</code> or top <code>+</code> into the GND bundle.</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>2.5.1</strong> Jumper screw <strong>2</strong> ↔ screw <strong>3</strong> ↔ HR-X <code>−</code>; mark that node as <strong>PSU GND</strong>. <em>(Ω checks + photo 2026-11-13)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>2.5.2</strong> Wire four leads to PRE: <strong>1 → +200</strong>, <strong>4 → −200</strong>, <strong>HR-X + → +12</strong>, <strong>GND node → GND</strong>. <em>(2026-11-14)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>2.5.3</strong> Fill <strong>Measured</strong> columns above (<strong>tubes out</strong> / PRE unwired for first HV check if preferred). <em>(2026-11-13)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>2.5.4</strong> Confirm <strong>no</strong> wire from screw <strong>1</strong> or screw <strong>4</strong> into the GND bundle.</li>
+</ul>
+<h3>2.8 PSU +200 V sag troubleshooting</h3>
+<p>If <strong>+200 V</strong> sags when the preamp draws current (tubes in) but <strong>−200 V</strong> stays OK, the fault is almost always <strong>PSU pair A</strong> (screws <strong>1–2</strong> / <strong>Q1</strong>), not the GG-PRE board. Unloaded DMM readings on the bench can still show ~200 V.</p>
+<p>Full procedure (cold check, <strong>~47 kΩ</strong> load test, repair BOM): <strong><a href="gg-psu-troubleshooting.html">gg-psu-troubleshooting.md</a></strong>.</p>
+<p><strong>Do not</strong> add resistors to the preamp to “fix” low gain until the PSU passes the load test.</p>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>2.8.1</strong> Load test pair A and B (PRE unplugged) — <strong>deferred</strong>; PRE-loaded rails OK <strong>2026-11-24</strong></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>2.8.2</strong> Repair as needed; re-test under load — <strong>Q1 → STP3NK90ZFP</strong> <strong>2026-11-24</strong> (pair A)</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>2.8.3</strong> Log in <strong>§11</strong>; then re-check PRE rails (<strong>§3.3</strong>) — <strong>+199 / −203 V</strong> at PRE with tubes <strong>2026-11-24</strong></li>
 </ul>
 <h3>2.6 Ground reference before preamp wire</h3>
 <ul>
-<li><input disabled="" type="checkbox"> <strong>2.6.1</strong> PSU GND = joined midpoint in <strong>§2.5</strong> (<a href="marantz-7-vs-gg-reference.html#54-gg-psu-grounding--extra-caution-u">reference §5.4</a>).</li>
-<li><input disabled="" type="checkbox"> <strong>2.6.2</strong> <strong>One</strong> wire PSU <strong>GND</strong> → GG-PRE pin <strong>4</strong> — not multiple parallel ground paths; not to chassis star (star is <code>IN_GND</code>→★ later).</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>2.6.1</strong> PSU GND = joined midpoint in <strong>§2.5</strong> (<a href="marantz-7-vs-gg-reference.html#54-gg-psu-grounding--extra-caution-u">reference §5.4</a>). <em>(screw 2/3 + HR-X <code>−</code>, 2026-11-13)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>2.6.2</strong> <strong>One</strong> wire PSU <strong>GND</strong> → GG-PRE pin <strong>4</strong> — not multiple parallel ground paths; not to chassis star (star is <code>IN_GND</code>→★ later). <em>(2026-11-14)</em></li>
 <li><input disabled="" type="checkbox"> <strong>2.6.3</strong> <strong>Measure</strong> filament return vs HV return on PSU (<strong>U</strong>) before bonding pot/RCA to chassis (<a href="gg-psu-pcb-reverse-engineering.html">gg-psu-pcb-reverse-engineering.md</a>).</li>
 <li><input disabled="" type="checkbox"> <strong>2.6.4</strong> <strong>GND is midpoint</strong> for ±200 V — symmetry matters for cathode followers (<a href="marantz-7-vs-gg-reference.html#56-marantz-model-7-vs-gg-grounding-philosophy">reference §5.6</a>).</li>
 </ul>
@@ -984,7 +1000,7 @@ HR-X + ────────────────────────�
 <ul>
 <li><input disabled="" type="checkbox"> Re-measure rails; heatsinks warm, not untouchable.</li>
 </ul>
-<p><strong>Phase 2 sign-off:</strong> [ ] FIL V set · [ ] ±200 V OK · [ ] HV-IN map written · [ ] GND tie point chosen.</p>
+<p><strong>Phase 2 sign-off:</strong> [x] FIL V set · [x] ±200 V OK · [x] HV-IN map written · [x] GND tie point chosen · [ ] thermal soak (§2.7) · [x] four wires to PRE (§2.5.2 → Phase 3).</p>
 <hr>
 <h2>Phase 3 — GG-PRE power (no audio wiring)</h2>
 <p><strong>References:</strong> <a href="gg-pre/index.html">gg-pre/README.md</a>, <a href="gg-pre-amp-schematic.html">gg-pre-amp-schematic.md</a>.</p>
@@ -1003,32 +1019,33 @@ HR-X + ────────────────────────�
 </thead>
 <tbody><tr>
 <td>V1</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td>open (4–5 OL); not direct to <code>+12</code> screw</td>
+<td><strong><code>GND</code></strong> (0.3 Ω)</td>
+<td>open vs 4/5; <strong>not GND</strong> (~33 MΩ)</td>
+<td>no beep pin 4 <strong>U</strong> (heater bus)</td>
+<td>pin <strong>5</strong> = GND</td>
 </tr>
 <tr>
 <td>V2</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td>same as V1</td>
+<td><strong><code>GND</code></strong> (0.3 Ω)</td>
+<td>open; <strong>not GND</strong> (~33 MΩ)</td>
+<td>same <strong>U</strong></td>
+<td>pin <strong>5</strong> = GND</td>
 </tr>
 <tr>
 <td>V3</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td><strong>tied to pin 9</strong> (0.3 Ω)</td>
+<td><strong><code>GND</code></strong> (0.3 Ω)</td>
+<td><strong>tied to pin 4</strong>; <strong>not GND</strong> (~33 MΩ)</td>
+<td>same <strong>U</strong></td>
+<td>pin <strong>5</strong> = GND</td>
 </tr>
 </tbody></table>
+<p><strong>Pre-power checks (2026-11-13):</strong> <code>+12</code> screw → pin <strong>5</strong> = <strong>OL</strong> all sockets; <code>+12</code> → <code>GND</code> = <strong>OL</strong>; pin <strong>9</strong> → <code>GND</code> ≈ <strong>33 MΩ</strong> (not on ground). <strong>Not parallel 6.3 V</strong> (4↔5 not ~0 Ω). <strong>Series 12.6 V class</strong> per <code>+12</code> silk; <strong>W202 ~12.6 V</strong>.</p>
 <ul>
-<li><input disabled="" type="checkbox"> <strong>3.1.1</strong> Document <strong>series 12.6 V</strong> (4–5 string) vs <strong>parallel 6.3 V</strong> — do not guess.</li>
-<li><input disabled="" type="checkbox"> <strong>3.1.2</strong> Set PSU <strong>W202</strong> to match.</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>3.1.1</strong> Document <strong>series 12.6 V</strong> (4–5 string) vs <strong>parallel 6.3 V</strong> — do not guess. <em>(2026-11-13 — see table)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>3.1.2</strong> Set PSU <strong>W202</strong> to match. <em>(12.6 V at PSU, Phase 2)</em></li>
 </ul>
 <h3>3.2 Four-wire power cable</h3>
 <p>Use adequately insulated wire; keep leads short; twist pairs <strong>I</strong> if long.</p>
@@ -1057,12 +1074,12 @@ HR-X + ────────────────────────�
 </tr>
 </tbody></table>
 <ul>
-<li><input disabled="" type="checkbox"> <strong>3.2.1</strong> Double-check pin order on silkscreen before tightening.</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>3.2.1</strong> Double-check pin order on silkscreen before tightening. <em>(2026-11-14)</em></li>
 <li><input disabled="" type="checkbox"> <strong>3.2.2</strong> Use <strong>twisted pair or coax</strong> for long inter-board runs (<a href="marantz-7-vs-gg-reference.html#53-what-your-gg-pre-pcb-already-does-c">reference §5.3</a>).</li>
 </ul>
 <h3>3.3 Tubes out — rail test</h3>
 <ul>
-<li><input disabled="" type="checkbox"> <strong>3.3.1</strong> Power on; measure at <strong>GG-PRE</strong> terminal block:</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>3.3.1</strong> Power on; measure at <strong>GG-PRE</strong> terminal block. <em>(2026-11-14 — all as expected)</em></li>
 </ul>
 <table>
 <thead>
@@ -1075,27 +1092,27 @@ HR-X + ────────────────────────�
 <tbody><tr>
 <td>−200 V</td>
 <td>~−200 V</td>
-<td></td>
+<td><strong>OK</strong> (2026-11-14)</td>
 </tr>
 <tr>
 <td>+12</td>
 <td>per heater mode</td>
-<td></td>
+<td><strong>OK</strong> (~12.6 V class)</td>
 </tr>
 <tr>
 <td>+200 V</td>
 <td>~+200 V</td>
-<td></td>
+<td><strong>OK</strong> (2026-11-14)</td>
 </tr>
 </tbody></table>
 <h3>3.4 Insert tubes</h3>
 <ul>
-<li><input disabled="" type="checkbox"> <strong>3.4.1</strong> Power off; insert <strong>V1, V2, V3</strong> (correct orientation).</li>
-<li><input disabled="" type="checkbox"> <strong>3.4.2</strong> Power on; heaters glow evenly.</li>
-<li><input disabled="" type="checkbox"> <strong>3.4.3</strong> Re-check rails; listen for abnormal hiss.</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>3.4.1</strong> Power off; insert <strong>V1, V2, V3</strong> (correct orientation). <em>(2026-11-14)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>3.4.2</strong> Power on; heaters glow evenly. <em>(2026-11-14)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>3.4.3</strong> Re-check rails; listen for abnormal hiss. <em>(2026-11-24: <strong>+199 / −203 V</strong> at PRE terminal, V1–V3 in, during scope test)</em></li>
 <li><input disabled="" type="checkbox"> <strong>3.4.4</strong> Optional: DMM on <strong>OUT</strong> terminals — large DC offset is <strong>U</strong> until tubes settle (AC-coupled outputs).</li>
 </ul>
-<p><strong>Phase 3 sign-off:</strong> [ ] Heater mode documented · [ ] Rails at terminal · [ ] Tubes OK.</p>
+<p><strong>Phase 3 sign-off:</strong> [x] Heater mode documented · [x] Rails at terminal · [x] Tubes OK <em>(glow OK; optional §3.4.3–4)</em>.</p>
 <hr>
 <h2>Phase 4 — RCA, Alps pot, star ground</h2>
 <p><strong>Full star rules and diagrams:</strong> <a href="#3-star-grounding-do-with-phase-4--6-wiring">§3</a>. <strong>Star location:</strong> prefer <strong>input / GG-PRE</strong> side. Plastic isolated RCAs <strong>C</strong>.</p>
@@ -1135,7 +1152,7 @@ HR-X + ────────────────────────�
 </tbody></table>
 <ul>
 <li><input disabled="" type="checkbox"> <strong>4.1.1</strong> Pot at minimum: wiper near ground side; verify with ohmmeter <strong>I</strong>.</li>
-<li><input disabled="" type="checkbox"> <strong>4.1.2</strong> RCA <strong>sleeves:</strong> return to <strong>IN GND</strong> at board — <strong>not</strong> to chassis except via the single <code>IN_GND</code> strap (<a href="#32-chosen-method-this-build">§3.2</a>).</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>4.1.2</strong> RCA <strong>sleeves:</strong> return to <strong>IN GND</strong> at board — <strong>not</strong> to chassis except via the single <code>IN_GND</code> strap (<a href="#32-chosen-method-this-build">§3.2</a>). <em>(2026-11-14)</em></li>
 </ul>
 <h3>4.2 Output RCAs</h3>
 <table>
@@ -1159,7 +1176,7 @@ HR-X + ────────────────────────�
 </tr>
 </tbody></table>
 <ul>
-<li><input disabled="" type="checkbox"> <strong>4.2.1</strong> Do <strong>not</strong> add a second chassis bond at the output jacks.</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>4.2.1</strong> Do <strong>not</strong> add a second chassis bond at the output jacks. <em>(2026-11-14)</em></li>
 </ul>
 <h3>4.3 Signal ASCII (stereo)</h3>
 <pre><code>RCA_IN_L/R (centre) ──► pot inputs
@@ -1171,26 +1188,36 @@ IN GND ──► one copper strap ──► ★ chassis star bolt
 </code></pre>
 <h3>4.4 Star bond (this build = Method B)</h3>
 <ul>
-<li><input disabled="" type="checkbox"> <strong>4.4.1</strong> Confirm plastic RCA bodies isolate sleeves from chassis.</li>
-<li><input disabled="" type="checkbox"> <strong>4.4.2</strong> Wire <strong>IN sleeves + pot ground → <code>IN_GND</code></strong>.</li>
-<li><input disabled="" type="checkbox"> <strong>4.4.3</strong> Wire <strong>OUT sleeves → <code>OUT_GND</code></strong> only.</li>
-<li><input disabled="" type="checkbox"> <strong>4.4.4</strong> Fit <strong>one</strong> copper strap: <strong><code>IN_GND</code> → ★</strong> star bolt (bare chassis metal).</li>
-<li><input disabled="" type="checkbox"> <strong>4.4.5</strong> Confirm <strong>no</strong> extra circuit→chassis wires (no PSU GND tab, no OUT-to-chassis).</li>
+<li><input checked="" disabled="" type="checkbox"> <strong>4.4.1</strong> Confirm plastic RCA bodies isolate sleeves from chassis. <em>(per plan <strong>C</strong>)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>4.4.2</strong> Wire <strong>IN sleeves + pot ground → <code>IN_GND</code></strong>. <em>(2026-11-14)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>4.4.3</strong> Wire <strong>OUT sleeves → <code>OUT_GND</code></strong> only. <em>(2026-11-14)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>4.4.4</strong> Fit <strong>one</strong> copper strap: <strong><code>IN_GND</code> → ★</strong> star bolt (bare chassis metal). <em>(2026-11-14)</em></li>
+<li><input checked="" disabled="" type="checkbox"> <strong>4.4.5</strong> Confirm <strong>no</strong> extra circuit→chassis wires (no PSU GND tab, no OUT-to-chassis). <em>(2026-11-14)</em></li>
 <li><input disabled="" type="checkbox"> <strong>4.4.6</strong> (Debug later only) Method A: <strong>10 Ω</strong> IN sleeve→chassis — change one thing at a time (<a href="#53-hum-debug-if-needed">§5.3</a>).</li>
 </ul>
 <h3>4.5 Keep leads short on bench</h3>
 <ul>
 <li><input disabled="" type="checkbox"> First listen wiring <strong>&lt; 30 cm</strong> where practical.</li>
 </ul>
-<p><strong>Phase 4 sign-off:</strong> [ ] L/R labelled · [ ] Star = Method B / <code>IN_GND</code>→★ · [ ] Pot smooth mechanically.</p>
+<p><strong>Phase 4 sign-off:</strong> [ ] L/R labelled · [x] Star = Method B / <code>IN_GND</code>→★ · [ ] Pot smooth mechanically.</p>
 <hr>
 <h2>Phase 5 — Test and tune</h2>
 <h3>5.1 Shorted inputs</h3>
+<p>Inputs have <strong>never</strong> been shorted. The 2026-11-14 ticks below treated volume-fully-down as a short and recorded “no hum”. Both are withdrawn: hum has been present whenever the preamp is powered. Procedure: <a href="gg-idle-hum.html">gg-idle-hum.md</a>.</p>
 <ul>
-<li><input disabled="" type="checkbox"> Short <strong>RCA inputs</strong> (plugs or pot at minimum with short <strong>I</strong>).</li>
-<li><input disabled="" type="checkbox"> Listen at moderate volume on line out → note hum/hiss level: __________</li>
+<li><input checked="" disabled="" type="checkbox"> Short <strong>RCA inputs</strong> (centre to <strong>that jack’s</strong> sleeve — not pot-at-minimum). <em>(2026-12-08, 0.1 Ω both. 2026-11-14 tick stays withdrawn)</em></li>
+<li><input checked="" disabled="" type="checkbox"> Listen at moderate volume on line out → note hum/hiss level: <strong>2 mV AC</strong> on both OUT jacks, inputs shorted <em>(2026-12-09)</em>. 2026-11-14 “none” stays withdrawn</li>
+</ul>
+<h3>5.2a Optional — scope + tone generator</h3>
+<p><strong>Workbook:</strong> <a href="gg-scope-test.html">gg-scope-test.md</a> (JDS6600 + FNIRSI-1014D).</p>
+<p><strong>Before you start:</strong> Method B star fitted (<strong>§4.4</strong>), idle hum pass in <a href="gg-idle-hum.html">gg-idle-hum.md</a> (there is <strong>no</strong> quiet baseline yet), <strong>unloaded</strong> output (no power amp — scope only).</p>
+<p><strong>Pass:</strong> clean <strong>1 kHz</strong> sine at <strong>OUT</strong> when <strong>IN</strong> is driven; <strong>×10</strong> probe and scope attenuation matched on both channels; L/R swap matches labels; no gross clipping at modest pot.</p>
+<p><strong>Do not</strong> probe tube pins or ±200 V PSU nodes on a ×1 probe.</p>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>5.2a.1</strong> Complete <a href="gg-scope-test.html">gg-scope-test.md</a> Phase A → C; log Vin/Vout in workbook.</li>
 </ul>
 <h3>5.2 Line source</h3>
+<p><strong>Workbook:</strong> <a href="gg-music-listen.html">gg-music-listen.md</a> — power amp down first, preamp on, pot from ~9 o’clock.</p>
 <ul>
 <li><input disabled="" type="checkbox"> <strong>One</strong> grounded source (avoid PC + double chassis ties).</li>
 <li><input disabled="" type="checkbox"> Pot starts <strong>~9 o’clock</strong>; increase slowly.</li>
@@ -1231,31 +1258,31 @@ IN GND ──► one copper strap ──► ★ chassis star bolt
 </thead>
 <tbody><tr>
 <td>W202 / filament V at PRE pin 2</td>
-<td></td>
+<td><strong>~12.6 V</strong> (Phase 2/3)</td>
 </tr>
 <tr>
 <td>+200 V at PRE</td>
-<td></td>
+<td><strong>~+200 V</strong> (2026-11-14, tubes out)</td>
 </tr>
 <tr>
 <td>−200 V at PRE</td>
-<td></td>
+<td><strong>~−200 V</strong> (2026-11-14, tubes out)</td>
 </tr>
 <tr>
 <td>HV-IN pin map (Phase 2)</td>
-<td></td>
+<td><strong>GRN</strong> top HV screws, <strong>YEL</strong> bottom — <a href="#22-connect-transformer-to-psu">§2.2</a></td>
 </tr>
 <tr>
 <td>Star location / method (10 Ω vs strap)</td>
-<td></td>
+<td><strong>Method B</strong> — <code>IN_GND</code> → ★ (2026-11-14)</td>
 </tr>
 <tr>
 <td>Fuse type in use</td>
-<td></td>
+<td><strong>ESKA 1.6 A Träge</strong> interim (Phase 1)</td>
 </tr>
 <tr>
 <td>Idle hum subjective (1–5 quiet)</td>
-<td></td>
+<td><strong>2026-12-09:</strong> OUT <strong>2 mV AC / 1 mV DC</strong> both channels, inputs shorted, star on. 2026-11-14 “5 / no hum” was never a real short</td>
 </tr>
 </tbody></table>
 <h3>5.5 Thermal soak</h3>
@@ -1292,27 +1319,27 @@ IN GND ──► one copper strap ──► ★ chassis star bolt
 </tr>
 <tr>
 <td>PSU alone</td>
-<td>~12–12.6 V FIL; ±200 V; stable heat</td>
-<td></td>
+<td>~12–12.6 V FIL; ±200 V; stable heat; <strong>load test</strong> under ~5 mA</td>
+<td>2026-11-13 / <strong>2.8 pending</strong></td>
 <td>[ ]</td>
 </tr>
 <tr>
 <td>Heater mode</td>
 <td>4/5/9 documented</td>
-<td></td>
-<td>[ ]</td>
+<td>2026-11-13</td>
+<td>[x]</td>
 </tr>
 <tr>
 <td>Preamp power</td>
 <td>Tubes; rails at terminal</td>
-<td></td>
-<td>[ ]</td>
+<td>2026-11-14</td>
+<td>[x]</td>
 </tr>
 <tr>
 <td>Star ground</td>
 <td>One PSU→PRE GND; one chassis bond</td>
-<td></td>
-<td>[ ]</td>
+<td>2026-11-14</td>
+<td>[x]</td>
 </tr>
 <tr>
 <td>Signal</td>
@@ -1349,7 +1376,22 @@ IN GND ──► one copper strap ──► ★ chassis star bolt
 <tr>
 <td>2026-11-11</td>
 <td>2</td>
-<td>VDC-OUT / HR-X → PRE map + meter table locked in <a href="#25-high-voltage--strap-silk-accurate--easy-to-get-wrong">§2.5</a> (top <code>+</code>→+200; bottom <code>−</code>→−200; top <code>−</code>+bottom <code>+</code>+HR-X <code>−</code>→GND)</td>
+<td>VDC-OUT / HR-X → PRE map + meter table drafted in <a href="#25-high-voltage--strap-silk-accurate--easy-to-get-wrong">§2.5</a> — <strong>superseded 2026-11-13</strong> (silk order was recorded wrong)</td>
+</tr>
+<tr>
+<td>2026-11-12</td>
+<td>2</td>
+<td><strong>First energize OK</strong> via variac (230 V): trafo secondaries as expected, blue LED on, no smoke. Per-pair HV (unstrapped) <strong>201 / 204 V</strong>; filament <strong>12.6 V DC</strong> no load</td>
+</tr>
+<tr>
+<td>2026-11-13</td>
+<td>2</td>
+<td>VDC-OUT silk <strong>corrected</strong> to <strong><code>+ − + −</code></strong> (screws 1–4, user-confirmed). Pairs re-measured: <strong>1–2 = 202 V</strong>, <strong>3–4 = 203 V</strong>. Map: <strong>1→+200</strong>, <strong>2+3+HR-X <code>−</code>→GND</strong>, <strong>4→−200</strong>, <strong>HR-X <code>+</code>→+12</strong> (<a href="#25-high-voltage--strap-silk-accurate--easy-to-get-wrong">§2.5</a>). Pre-strap Ω: 2–3 &amp; 2–HR-X <code>−</code> = 0 Ω; 1–2, 3–4, 1–4 = OL. Strapped <strong>1–4 = 404.3 V DC</strong> (photo GND-jumper-check)</td>
+</tr>
+<tr>
+<td>2026-11-13</td>
+<td>2</td>
+<td>Strapped vs GND: <strong>+200 ~+202 V</strong>, <strong>−200 ~−203 V</strong>, <strong>+12 ~12.6 V</strong> — as expected. PSU-alone HV bring-up <strong>passed</strong> (soak §2.7 optional before PRE wire)</td>
 </tr>
 <tr>
 <td></td>
@@ -1359,22 +1401,102 @@ IN GND ──► one copper strap ──► ★ chassis star bolt
 <tr>
 <td></td>
 <td>2</td>
-<td>HV-IN map; +200 ____ V; −200 ____ V; FIL ____ V</td>
+<td>HV-IN map per §2.2; strapped +200 / −200 / FIL <strong>logged in §2.5</strong></td>
+</tr>
+<tr>
+<td>2026-11-13</td>
+<td>3</td>
+<td><strong>§3.1</strong> heater map: pin <strong>5→GND</strong> all; <strong>4↔5 OL</strong> (V1/V2); <strong>V3: 4↔9</strong> 0.3 Ω; <code>+12</code>→pin4 no beep <strong>U</strong>; <strong>9→GND</strong> ~33 MΩ (not grounded). Cleared for <strong>12.6 V</strong> + four-wire hookup</td>
+</tr>
+<tr>
+<td>2026-11-14</td>
+<td>3</td>
+<td>Four-wire PSU→PRE; <strong>§3.3</strong> rails at PRE terminal (tubes out): <strong>±200 V</strong> and <strong>+12</strong> as expected</td>
+</tr>
+<tr>
+<td>2026-11-14</td>
+<td>3–4</td>
+<td>Tubes in, even glow; <strong>RCA + Alps</strong> wired; <strong>Method B</strong> <code>IN_GND</code>→★. “Idle no hum” <strong>withdrawn 2026-12-07</strong> — hum has always been present; inputs were never shorted</td>
+</tr>
+<tr>
+<td>2026-11-14</td>
+<td>5</td>
+<td>Signal docs: <a href="gg-scope-test.html">gg-scope-test.md</a> — scope/generator pass pending (§5.2a)</td>
+</tr>
+<tr>
+<td>2026-11-16</td>
+<td>5</td>
+<td><strong>Low gain / +200 sag:</strong> PRE wiring OK; cold PRE OL to GND; tubes-out <strong>±200</strong> OK; V3 only <strong>+200</strong> OK; V1 <strong>118 V</strong> / V2 <strong>158 V</strong> / all three <strong>~46 V</strong>; <strong>−200</strong> OK; SRPP netlist confirmed (V1 pin6→R7→V3 pin7, R9→V3 pin8, R5→+200)</td>
+</tr>
+<tr>
+<td>2026-11-17</td>
+<td>2</td>
+<td><strong>PSU suspect pair A (Q1):</strong> no-load PSU <strong>+202.7 / −203.2 V</strong> OK; probe slip on Q1 heatsink during discharge (hard tick); <strong>gg-psu-troubleshooting.md</strong> added — complete <strong>§2.8</strong> load test before more scope work</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>2</td>
+<td><strong>Q1 repair:</strong> <strong>2SK2700 (K2700 8S)</strong> → <strong>STP3NK90ZFP</strong> on upper heatsink (pair A); <strong>G–D–S</strong> per silk <strong>N-MOS</strong>. PSU no-load <strong>+198 / −203 V</strong></td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>3 / 5</td>
+<td>Rails at PRE, <strong>all tubes in:</strong> <strong>+199 / −203 V</strong> — <strong>+200 sag cleared</strong> vs 2026-11-16</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>5</td>
+<td><strong>Scope (partial):</strong> JDS6600 <strong>1 kHz</strong> <strong>0.5 V</strong> → FNIRSI; <strong>cyan = OUT</strong> <strong>~2.1–2.3 Vpp</strong>, <strong>yellow = IN</strong> <strong>~0.95–1.1 Vpp</strong> (CH1 noisy); pot full → <strong>~2×</strong> IN→OUT; FNIRSI <strong>1:1</strong> — rematch <strong>×10</strong>; gain after <strong><code>IN-L/R</code> screw</strong> pending</td>
+</tr>
+<tr>
+<td>2026-11-24</td>
+<td>5</td>
+<td><strong>Idle fault:</strong> unloaded OUT <strong>~2.9 / 2.8 V AC</strong>, <strong>no DC</strong> — <strong>not</strong> amp loop; <strong>B.4</strong> in <a href="gg-scope-test.html">gg-scope-test.md</a>; loud speaker burst at turn-on with pot closed (output stage / coupling, not pot attenuation)</td>
+</tr>
+<tr>
+<td>2026-11-25</td>
+<td>5</td>
+<td>Star strap A/B: <strong>★ disconnected</strong> → OUT <strong>~1.4 V AC</strong>; <strong>vol min</strong>, <strong>IN RCAs open</strong>. Strap lowers reading vs <strong>~2.9 V</strong> but <strong>volts still wrong</strong> — reconnect star</td>
+</tr>
+<tr>
+<td>2026-12-07</td>
+<td>5</td>
+<td>Idle-hum checklist <a href="gg-idle-hum.html">gg-idle-hum.md</a>. §5.1 “shorted / no hum” ticks <strong>withdrawn</strong>. First real short and meter pass still open</td>
+</tr>
+<tr>
+<td>2026-12-07</td>
+<td>5</td>
+<td>Steps 1–3: star refitted; joints looked OK; OUT sleeves, IN sleeves, and <code>IN_GND</code>→★ each <strong>0.2 Ω</strong>. RCA bodies looked clear, not confirmed — lift-strap sleeve-to-chassis still open</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>5</td>
+<td>One RCA body was on the chassis (sleeve-to-chassis <strong>0.1 Ω</strong> with the star lug lifted). Jack cleared. Sleeve-to-bare-chassis now <strong>open</strong> with the strap off. Star lug <strong>refitted</strong>. Next: short each IN centre to its own sleeve</td>
+</tr>
+<tr>
+<td>2026-12-09</td>
+<td>5</td>
+<td><a href="gg-idle-hum.html">gg-idle-hum.md</a> meter pass: inputs shorted, pot down, star on. <strong>OUT L/R 0.001 V DC, 0.002 V AC.</strong> <code>+12</code> <strong>12.61 V DC</strong>. Rails <strong>+198.2 / −203 V DC</strong></td>
+</tr>
+<tr>
+<td>2026-12-09</td>
+<td>5</td>
+<td><strong>Cause:</strong> the ~2.9 V on both outputs was <strong>AC, not DC</strong>. One RCA body on the chassis was a second ground bond. After that jack was cleared, idle OUT is <strong>1 mV DC / 2 mV AC</strong>. Scope: cyan OUT <strong>~4.3 Vpp</strong> clean <strong>1 kHz</strong>; eye count <strong>~4×</strong>. DMM with that tone: <strong>no DC</strong>, <strong>1.4 V AC</strong> (RMS of a ~4 Vpp sine). Photos <a href="./pcb-photos/build/scope-2026-12-09/">pcb-photos/build/scope-2026-12-09/</a>. Phase C not signed off</td>
 </tr>
 <tr>
 <td></td>
-<td>3</td>
-<td>Heater: series / parallel; tube bring-up</td>
+<td>2</td>
+<td>Formal PSU <strong>~47 kΩ</strong> load test screw <strong>1</strong> (PRE unplugged): ______</td>
 </tr>
 <tr>
 <td></td>
 <td>4</td>
-<td>Pot P/N ______; star: Method B / <code>IN_GND</code>→★ location ______</td>
+<td>Pot P/N ______; L/R label check via §5.2 / scope</td>
 </tr>
 <tr>
 <td></td>
 <td>5</td>
-<td>Hum / music listen</td>
+<td>Scope Vin/Vout @ 1 kHz (after pot vs OUT); music listen</td>
 </tr>
 <tr>
 <td></td>
@@ -1409,6 +1531,7 @@ IN GND ──► one copper strap ──► ★ chassis star bolt
 
   </main>
   <footer class="foot">
+    <p>Published documentation: <a href="https://angelacoustics.github.io/gzlozone-gg-preamp/">https://angelacoustics.github.io/gzlozone-gg-preamp/</a></p>
     <p>GZLOZONE GG Preamp — Rozenblit grounded-grid line stage + PSU. ±200 V is lethal — work safely.</p>
   </footer>
 </body>
